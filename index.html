@@ -396,16 +396,18 @@
 
     .modal-card {
       width: 100%;
-      max-width: 720px;
-      background: rgba(15, 23, 42, 0.92);
+      max-width: 820px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: rgba(15, 23, 42, 0.94);
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 20px;
-      padding: 28px 30px;
+      padding: 24px 26px;
       box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       text-align: center;
     }
     .modal-badge {
@@ -420,49 +422,155 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
     }
     .modal-title {
-      font-size: 36px;
+      font-size: 32px;
       font-weight: 900;
       letter-spacing: 1px;
       color: #f8fafc;
     }
     .modal-desc {
       color: #cbd5e1;
-      font-size: 15px;
+      font-size: 14px;
       line-height: 1.5;
-      max-width: 540px;
+      max-width: 580px;
     }
 
-    /* 코스 선택 카드 */
+    /* 드라이버 레벨 & 경험치 프로필 바 */
+    .driver-profile {
+      width: 100%;
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+    }
+    @media (max-width: 620px) {
+      .driver-profile { flex-direction: column; align-items: stretch; }
+    }
+    .driver-lv-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 175px;
+    }
+    .driver-lv-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      line-height: 1;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+      flex-shrink: 0;
+    }
+    .driver-lv-badge small { font-size: 10px; opacity: 0.85; letter-spacing: 0.5px; }
+    .driver-lv-badge span { font-size: 20px; margin-top: 2px; }
+    .driver-rank-name { font-size: 15px; font-weight: 800; color: #f8fafc; }
+    .driver-perk { font-size: 11px; color: #38bdf8; margin-top: 2px; font-weight: 600; }
+
+    .driver-xp-wrap { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .driver-xp-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #cbd5e1;
+      font-variant-numeric: tabular-nums;
+    }
+    .xp-track {
+      height: 10px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+    }
+    .xp-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #facc15);
+      border-radius: 99px;
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reset-link-btn {
+      pointer-events: auto;
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #94a3b8;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .reset-link-btn:hover { color: #f87171; border-color: rgba(248, 113, 113, 0.5); }
+
+    /* 코스 선택 카드 (4단계 그리드) */
     .course-grid {
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin-top: 4px;
+      margin-top: 2px;
     }
-    @media (max-width: 660px) {
+    @media (max-width: 640px) {
       .course-grid { grid-template-columns: 1fr; }
     }
     .course-card {
+      position: relative;
       text-align: left;
       background: rgba(30, 41, 59, 0.72);
       border: 2px solid rgba(148, 163, 184, 0.22);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px 14px;
       cursor: pointer;
       transition: all 0.18s ease;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
+      overflow: hidden;
     }
-    .course-card:hover {
+    .course-card:hover:not(.locked) {
       border-color: rgba(56, 189, 248, 0.65);
       transform: translateY(-2px);
     }
     .course-card.selected {
       background: rgba(14, 165, 233, 0.16);
       border-color: #38bdf8;
-      box-shadow: 0 0 22px rgba(56, 189, 248, 0.22);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.24);
+    }
+    .course-card.locked {
+      background: rgba(15, 23, 42, 0.72);
+      border-color: rgba(71, 85, 105, 0.45);
+      opacity: 0.76;
+      cursor: not-allowed;
+    }
+    .course-card.locked .course-name,
+    .course-card.locked .course-meta { filter: grayscale(0.4); opacity: 0.72; }
+    .course-card.shake { animation: cardShake 0.34s ease; }
+
+    .course-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .stage-pill {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      padding: 2px 8px;
+      border-radius: 6px;
     }
     .course-tag {
       display: inline-block;
@@ -472,8 +580,17 @@
       border-radius: 99px;
       width: fit-content;
     }
-    .course-name { font-size: 16px; font-weight: 800; color: #f8fafc; }
-    .course-meta { font-size: 12px; color: #94a3b8; line-height: 1.45; }
+    .course-name { font-size: 16px; font-weight: 800; color: #f8fafc; display: flex; align-items: center; gap: 6px; }
+    .new-unlock-tag {
+      font-size: 10px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      color: #052e16;
+      padding: 2px 6px;
+      border-radius: 99px;
+      letter-spacing: 0.4px;
+    }
+    .course-meta { font-size: 12px; color: #94a3b8; line-height: 1.42; }
     .course-best {
       margin-top: auto;
       padding-top: 6px;
@@ -482,6 +599,99 @@
       color: #facc15;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .course-xp-chip {
+      font-size: 11px;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+    .lock-banner {
+      margin-top: auto;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px dashed rgba(248, 113, 113, 0.45);
+      color: #fca5a5;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lock-hint-msg {
+      font-size: 12px;
+      color: #fca5a5;
+      min-height: 18px;
+      font-weight: 600;
+    }
+
+    /* 결과 XP & 레벨업/해금 배너 */
+    .xp-reward-panel {
+      width: 100%;
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+    .xp-reward-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .xp-gain-total { font-size: 16px; font-weight: 900; color: #38bdf8; }
+    .xp-breakdown { font-size: 12px; color: #cbd5e1; }
+    .levelup-banner {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(250, 204, 21, 0.18));
+      border: 1.5px solid #facc15;
+      color: #fef08a;
+      font-size: 15px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.22);
+    }
+    .unlock-banner {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(14, 165, 233, 0.2));
+      border: 1.5px solid #34d399;
+      color: #a7f3d0;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+    .hud-lv-pill {
+      display: inline-block;
+      margin-left: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 99px;
+      background: rgba(99, 102, 241, 0.28);
+      border: 1px solid rgba(129, 140, 248, 0.55);
+      color: #c7d2fe;
+    }
+
+    @keyframes cardShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      50% { transform: translateX(5px); }
+      75% { transform: translateX(-4px); }
     }
 
     /* 결과 통계 그리드 */
@@ -587,7 +797,7 @@
       <div class="center-nav">
         <div class="glass-panel route-progress-panel">
           <div class="route-header">
-            <span class="route-course-name" id="hud-course-name">해안 드라이브</span>
+            <span class="route-course-name"><span id="hud-course-name">해안 드라이브</span><span class="hud-lv-pill" id="hud-driver-lv">Lv.1</span></span>
             <span class="route-remaining">목적지까지 <span id="remaining-dist">0.00 km</span></span>
           </div>
           <div class="progress-track" id="progress-track">
@@ -662,8 +872,12 @@
         직접 핸들을 잡고 커브길과 교통 차량 사이를 주행해 체크포인트를 통과하고, 제한 시간 안에 목적지까지 완주하세요!
       </p>
 
+      <!-- 드라이버 레벨 & 경험치 바 (타이틀 전용) -->
+      <div class="driver-profile" id="driver-profile"></div>
+
       <!-- 코스 선택 그리드 (타이틀 전용) -->
       <div class="course-grid" id="course-grid"></div>
+      <div class="lock-hint-msg" id="lock-hint-msg"></div>
 
       <!-- 완주/실패 결과 (결과 전용) -->
       <div class="result-box" id="result-box" style="display:none;"></div>
@@ -683,11 +897,16 @@
     const COURSES = [
       {
         id: 'coastal',
+        stage: 1,
+        reqLevel: 1,
+        reqPrev: null,
+        baseXp: 100,
+        firstClearXp: 25,
         name: '해안 드라이브',
         tag: '낮 · 초급',
         tagBg: 'rgba(14, 165, 233, 0.22)',
         tagColor: '#38bdf8',
-        desc: '시원한 바다와 완만한 해안 커브를 따라 등대 목적지까지 달리는 쾌적한 코스입니다.',
+        desc: '시원한 바다와 완만한 해안 커브를 따라 등대 목적지까지 달리는 쾌적한 입문 코스입니다.',
         initialTime: 48,
         checkpointBonus: 18,
         checkpointFractions: [0.28, 0.56, 0.80],
@@ -708,7 +927,7 @@
           propType: 'coastal',
           night: false
         },
-        // 제어점: 완만한 S-커브와 낮은 언덕 (약 2.2 km)
+        // 제어점: 완만한 S-커브와 낮은 언덕 (약 2.4 km)
         controlPoints: [
           [0, 0, 0],
           [0, 0, -180],
@@ -726,6 +945,11 @@
       },
       {
         id: 'mountain',
+        stage: 2,
+        reqLevel: 2,
+        reqPrev: 'coastal',
+        baseXp: 145,
+        firstClearXp: 35,
         name: '단풍 산악로',
         tag: '노을 · 중급',
         tagBg: 'rgba(245, 158, 11, 0.22)',
@@ -751,7 +975,7 @@
           propType: 'mountain',
           night: false
         },
-        // 제어점: 고저차와 연속 와인딩 커브 (약 2.8 km)
+        // 제어점: 고저차와 연속 와인딩 커브 (약 3.1 km)
         controlPoints: [
           [0, 0, 0],
           [0, 1, -170],
@@ -772,6 +996,11 @@
       },
       {
         id: 'night',
+        stage: 3,
+        reqLevel: 3,
+        reqPrev: 'mountain',
+        baseXp: 195,
+        firstClearXp: 45,
         name: '네온 야간 고속도로',
         tag: '야간 · 상급',
         tagBg: 'rgba(168, 85, 247, 0.24)',
@@ -797,7 +1026,7 @@
           propType: 'city',
           night: true
         },
-        // 제어점: 고속 롱 커브 & 도심 장거리 (약 3.5 km)
+        // 제어점: 고속 롱 커브 & 도심 장거리 (약 3.9 km)
         controlPoints: [
           [0, 0, 0],
           [0, 0, -210],
@@ -814,6 +1043,60 @@
           [210, 4, -2880],
           [20, 1, -3120],
           [-60, 0, -3350]
+        ]
+      },
+      {
+        id: 'alpine',
+        stage: 4,
+        reqLevel: 4,
+        reqPrev: 'night',
+        baseXp: 260,
+        firstClearXp: 60,
+        name: '설산 알프스 패스',
+        tag: '설원 · 마스터',
+        tagBg: 'rgba(103, 232, 249, 0.24)',
+        tagColor: '#67e8f9',
+        desc: '하얀 설산 고갯길의 최종 챌린지! 높은 고저차와 연속 헤어핀 커브를 정복해 마스터 드라이버를 증명하세요.',
+        initialTime: 44,
+        checkpointBonus: 16,
+        checkpointFractions: [0.20, 0.40, 0.60, 0.80],
+        trafficCount: 30,
+        roadWidth: 16,
+        theme: {
+          sky: 0x7dd3fc,
+          fogColor: 0xe0f2fe,
+          fogNear: 95,
+          fogFar: 390,
+          hemiSky: 0xf8fafc,
+          hemiGround: 0x475569,
+          hemiIntensity: 1.05,
+          sunColor: 0xffffff,
+          sunIntensity: 1.15,
+          groundColor: 0xe2e8f0,
+          shoulderColor: 0xcbd5e1,
+          propType: 'alpine',
+          night: false
+        },
+        // 제어점: 고산 지대 연속 와인딩 & 장거리 (약 4.2 km)
+        controlPoints: [
+          [0, 0, 0],
+          [0, 2, -190],
+          [-135, 8, -380],
+          [-260, 14, -580],
+          [-150, 18, -790],
+          [70, 13, -980],
+          [250, 8, -1180],
+          [270, 14, -1410],
+          [90, 19, -1620],
+          [-140, 15, -1830],
+          [-280, 10, -2060],
+          [-170, 6, -2290],
+          [60, 12, -2510],
+          [240, 16, -2740],
+          [190, 10, -2980],
+          [-10, 5, -3200],
+          [-110, 2, -3420],
+          [-30, 0, -3650]
         ]
       }
     ];
@@ -924,29 +1207,178 @@
 
       playCheckpoint() { this.playTone([587.3, 880, 1174.6], 0.22, 'triangle', 0.12); }
       playFinish() { this.playTone([523.25, 659.25, 783.99, 1046.5], 0.35, 'triangle', 0.16); }
+      playLevelUp() { this.playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.32, 'sine', 0.17); }
       playCrash() { this.playTone([115, 68], 0.24, 'sawtooth', 0.18); }
       playScrape() { this.playTone([160], 0.09, 'square', 0.05); }
     }
     const sound = new SoundEngine();
 
     // =========================================================
-    // 3. 최고 기록 저장 (localStorage)
+    // 3. 드라이버 레벨업 & 단계별 코스 잠금해제 시스템 (localStorage)
     // =========================================================
-    function getBestTime(courseId) {
-      try {
-        const raw = localStorage.getItem(`dest_drive_best_${courseId}`);
-        return raw ? parseFloat(raw) : null;
-      } catch {
-        return null;
-      }
+    const PROFILE_KEY = 'dest_drive_profile_v1';
+    const LEVEL_THRESHOLDS = [0, 100, 260, 480, 760, 1100, 1500];
+    const DRIVER_TITLES = [
+      '신입 드라이버',
+      '도로 주행자',
+      '와인딩 마스터',
+      '하이웨이 에이스',
+      '설원 정복자',
+      '전설의 드라이버'
+    ];
+    const GRADE_XP = { S: 55, A: 38, B: 22, C: 12 };
+    const GRADE_ORDER = { C: 1, B: 2, A: 3, S: 4 };
+
+    function createDefaultProfile() {
+      return {
+        totalXp: 0,
+        cleared: {},           // { [courseId]: { bestTime, bestGrade, clears } }
+        seenUnlocked: ['coastal']
+      };
     }
-    function saveBestTime(courseId, timeSec) {
-      const prev = getBestTime(courseId);
-      if (prev === null || timeSec < prev) {
-        try { localStorage.setItem(`dest_drive_best_${courseId}`, timeSec.toFixed(2)); } catch {}
-        return true;
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(PROFILE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            totalXp: Number(parsed.totalXp) || 0,
+            cleared: parsed.cleared && typeof parsed.cleared === 'object' ? parsed.cleared : {},
+            seenUnlocked: Array.isArray(parsed.seenUnlocked) ? parsed.seenUnlocked : ['coastal']
+          };
+        }
+      } catch {}
+      return createDefaultProfile();
+    }
+
+    let profile = loadProfile();
+
+    function saveProfile() {
+      try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); } catch {}
+    }
+
+    function getLevelInfo(xp = profile.totalXp) {
+      let level = 1;
+      for (let i = 1; i < LEVEL_THRESHOLDS.length; i++) {
+        if (xp >= LEVEL_THRESHOLDS[i]) level = i + 1;
+        else break;
       }
-      return false;
+      let curFloor, nextCeil;
+      if (level < LEVEL_THRESHOLDS.length) {
+        curFloor = LEVEL_THRESHOLDS[level - 1];
+        nextCeil = LEVEL_THRESHOLDS[level];
+      } else {
+        const lastBase = LEVEL_THRESHOLDS[LEVEL_THRESHOLDS.length - 1];
+        const extraLevels = Math.floor((xp - lastBase) / 420);
+        level = LEVEL_THRESHOLDS.length + extraLevels;
+        curFloor = lastBase + extraLevels * 420;
+        nextCeil = curFloor + 420;
+      }
+      const inLevel = xp - curFloor;
+      const needed = nextCeil - curFloor;
+      const pct = Math.max(0, Math.min(100, (inLevel / needed) * 100));
+      const title = DRIVER_TITLES[Math.min(DRIVER_TITLES.length - 1, level - 1)];
+      return { level, title, xp, inLevel, needed, pct };
+    }
+
+    function getDriverTuning() {
+      const { level } = getLevelInfo();
+      const bonusSteps = Math.min(5, level - 1); // 최대 +12.5% 튜닝 보너스
+      return {
+        speedMult: 1 + bonusSteps * 0.025,
+        accelMult: 1 + bonusSteps * 0.03,
+        bonusPct: Math.round(bonusSteps * 2.5)
+      };
+    }
+
+    function isCourseUnlocked(course, prof = profile) {
+      const { level } = getLevelInfo(prof.totalXp);
+      const levelOk = level >= course.reqLevel;
+      const prevOk = !course.reqPrev || Boolean(prof.cleared[course.reqPrev]);
+      return levelOk && prevOk;
+    }
+
+    function getCourseUnlockReason(course) {
+      const { level } = getLevelInfo();
+      const prevCourse = course.reqPrev ? COURSES.find(c => c.id === course.reqPrev) : null;
+      const parts = [];
+      if (level < course.reqLevel) parts.push(`Lv.${course.reqLevel} 달성`);
+      if (prevCourse && !profile.cleared[prevCourse.id]) parts.push(`STAGE ${prevCourse.stage} 완주`);
+      return parts.join(' + ') + ' 시 해금';
+    }
+
+    function getBestTime(courseId) {
+      const rec = profile.cleared[courseId];
+      return rec && typeof rec.bestTime === 'number' ? rec.bestTime : null;
+    }
+
+    function getBestGrade(courseId) {
+      const rec = profile.cleared[courseId];
+      return rec ? rec.bestGrade : null;
+    }
+
+    function grantCourseResult(course, completed, details) {
+      const prevLevel = getLevelInfo().level;
+      const prevUnlockedIds = COURSES.filter(c => isCourseUnlocked(c)).map(c => c.id);
+
+      let gainedXp = 0;
+      const breakdown = [];
+      let isNewBest = false;
+
+      if (completed) {
+        const isFirstClear = !profile.cleared[course.id];
+        const gradeBonus = GRADE_XP[details.grade] || 12;
+        gainedXp = course.baseXp + gradeBonus + (isFirstClear ? course.firstClearXp : 0);
+
+        breakdown.push(`완주 +${course.baseXp}`);
+        breakdown.push(`${details.grade}등급 +${gradeBonus}`);
+        if (isFirstClear) breakdown.push(`첫 완주 +${course.firstClearXp}`);
+
+        const prevRec = profile.cleared[course.id];
+        if (!prevRec || details.elapsed < prevRec.bestTime) {
+          isNewBest = true;
+        }
+        profile.cleared[course.id] = {
+          bestTime: prevRec ? Math.min(prevRec.bestTime, details.elapsed) : details.elapsed,
+          bestGrade: prevRec && GRADE_ORDER[prevRec.bestGrade] > GRADE_ORDER[details.grade]
+            ? prevRec.bestGrade
+            : details.grade,
+          clears: (prevRec ? prevRec.clears : 0) + 1
+        };
+      } else {
+        // 미완주라도 진행률 비례 연습 경험치 지급
+        const pct = Math.max(0, Math.min(0.95, details.progress || 0));
+        gainedXp = Math.max(10, Math.round(course.baseXp * 0.4 * pct));
+        breakdown.push(`주행 경험치 (${Math.round(pct * 100)}%) +${gainedXp}`);
+      }
+
+      profile.totalXp += gainedXp;
+      const newInfo = getLevelInfo();
+      const leveledUp = newInfo.level > prevLevel;
+      const newlyUnlocked = COURSES.filter(
+        c => isCourseUnlocked(c) && !prevUnlockedIds.includes(c.id)
+      );
+
+      saveProfile();
+      return {
+        gainedXp,
+        breakdown: breakdown.join(' · '),
+        prevLevel,
+        newInfo,
+        leveledUp,
+        newlyUnlocked,
+        isNewBest
+      };
+    }
+
+    function resetProgress() {
+      profile = createDefaultProfile();
+      saveProfile();
+      activeCourseIndex = 0;
+      buildWorld(COURSES[0]);
+      resetPlayerToStart();
+      showTitleModal();
     }
 
     function formatTime(sec) {
@@ -1576,12 +2008,23 @@
           ? new THREE.DodecahedronGeometry(2.2, 0)
           : new THREE.ConeGeometry(2.3, 5.2, 7);
         const crownMat = new THREE.MeshStandardMaterial({
-          color: theme.propType === 'mountain' ? 0xea580c : 0x16a34a,
+          color: theme.propType === 'mountain'
+            ? 0xea580c
+            : theme.propType === 'alpine'
+              ? 0x0f766e
+              : 0x16a34a,
           roughness: 0.85
         });
 
         const trunkInst = new THREE.InstancedMesh(trunkGeo, trunkMat, treeCoords.length);
         const crownInst = new THREE.InstancedMesh(crownGeo, crownMat, treeCoords.length);
+        const snowCapInst = theme.propType === 'alpine'
+          ? new THREE.InstancedMesh(
+              new THREE.ConeGeometry(1.45, 2.2, 7),
+              new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6 }),
+              treeCoords.length
+            )
+          : null;
 
         treeCoords.forEach((t, idx) => {
           dummy.position.set(t.x, t.y + 1.8 * t.sc, t.z);
@@ -1593,8 +2036,15 @@
           dummy.position.set(t.x, t.y + (theme.propType === 'coastal' ? 4.3 : 5.0) * t.sc, t.z);
           dummy.updateMatrix();
           crownInst.setMatrixAt(idx, dummy.matrix);
+
+          if (snowCapInst) {
+            dummy.position.set(t.x, t.y + 6.45 * t.sc, t.z);
+            dummy.updateMatrix();
+            snowCapInst.setMatrixAt(idx, dummy.matrix);
+          }
         });
         worldGroup.add(trunkInst, crownInst);
+        if (snowCapInst) worldGroup.add(snowCapInst);
       }
     }
 
@@ -1855,6 +2305,7 @@
       hpText: document.getElementById('hp-text'),
       hpFill: document.getElementById('hp-fill'),
       courseName: document.getElementById('hud-course-name'),
+      hudDriverLv: document.getElementById('hud-driver-lv'),
       remainingDist: document.getElementById('remaining-dist'),
       progressFill: document.getElementById('progress-fill'),
       progressPins: document.getElementById('progress-pins'),
@@ -1874,7 +2325,9 @@
       modalBadge: document.getElementById('modal-badge'),
       modalTitle: document.getElementById('modal-title'),
       modalDesc: document.getElementById('modal-desc'),
+      driverProfile: document.getElementById('driver-profile'),
       courseGrid: document.getElementById('course-grid'),
+      lockHintMsg: document.getElementById('lock-hint-msg'),
       resultBox: document.getElementById('result-box'),
       modalButtons: document.getElementById('modal-buttons'),
       minimap: document.getElementById('minimap')
@@ -1905,24 +2358,107 @@
       setTimeout(() => { ui.damageFlash.style.opacity = '0'; }, 160);
     }
 
+    function renderDriverProfile() {
+      const info = getLevelInfo();
+      const tuning = getDriverTuning();
+      const unlockedCount = COURSES.filter(c => isCourseUnlocked(c)).length;
+
+      ui.driverProfile.innerHTML = `
+        <div class="driver-lv-wrap">
+          <div class="driver-lv-badge">
+            <small>LEVEL</small>
+            <span>${info.level}</span>
+          </div>
+          <div>
+            <div class="driver-rank-name">${info.title}</div>
+            <div class="driver-perk">개방 코스 ${unlockedCount}/${COURSES.length} · 튜닝 보너스 +${tuning.bonusPct}%</div>
+          </div>
+        </div>
+        <div class="driver-xp-wrap">
+          <div class="driver-xp-row">
+            <span>다음 레벨까지 경험치</span>
+            <span><strong>${info.inLevel}</strong> / ${info.needed} XP (누적 ${info.xp} XP)</span>
+          </div>
+          <div class="xp-track">
+            <div class="xp-fill" style="width:${info.pct.toFixed(1)}%;"></div>
+          </div>
+        </div>
+        <button class="reset-link-btn" id="btn-reset-progress" title="레벨과 잠금해제 진행도를 초기화합니다">진행 초기화</button>
+      `;
+
+      document.getElementById('btn-reset-progress').onclick = () => {
+        if (confirm('드라이버 레벨, 경험치, 코스 잠금해제 기록을 모두 초기화할까요?')) {
+          resetProgress();
+        }
+      };
+    }
+
+    function updateStartButtonLabel() {
+      const btn = document.getElementById('btn-start-drive');
+      if (!btn) return;
+      const sel = COURSES[activeCourseIndex];
+      btn.textContent = `STAGE ${sel.stage} · ${sel.name} 주행 시작`;
+    }
+
     function renderCourseCards() {
+      // 현재 선택된 코스가 잠겨 있다면 가장 높은 해금 코스로 자동 보정
+      if (!isCourseUnlocked(COURSES[activeCourseIndex])) {
+        activeCourseIndex = 0;
+      }
+
       ui.courseGrid.innerHTML = '';
+      ui.lockHintMsg.textContent = '';
+
       COURSES.forEach((c, idx) => {
         const tempCurve = new THREE.CatmullRomCurve3(c.controlPoints.map(p => new THREE.Vector3(...p)));
         const km = (tempCurve.getLength() / 1000).toFixed(2);
+        const unlocked = isCourseUnlocked(c);
         const best = getBestTime(c.id);
+        const bestGrade = getBestGrade(c.id);
+        const isFreshUnlock = unlocked && !profile.seenUnlocked.includes(c.id);
 
         const card = document.createElement('div');
-        card.className = 'course-card' + (idx === activeCourseIndex ? ' selected' : '');
+        card.className = 'course-card'
+          + (unlocked && idx === activeCourseIndex ? ' selected' : '')
+          + (!unlocked ? ' locked' : '');
+
+        const footerHtml = unlocked
+          ? `<div class="course-best">
+               <span>${best !== null ? '🏆 ' + formatTime(best) + ' (' + bestGrade + '등급)' : '도전 가능 · 미완주'}</span>
+               <span class="course-xp-chip">+${c.baseXp} XP</span>
+             </div>`
+          : `<div class="lock-banner">🔒 ${getCourseUnlockReason(c)}</div>`;
+
         card.innerHTML = `
-          <span class="course-tag" style="background:${c.tagBg};color:${c.tagColor};">${c.tag}</span>
-          <div class="course-name">${c.name}</div>
+          <div class="course-card-top">
+            <span class="stage-pill">STAGE ${c.stage}</span>
+            <span class="course-tag" style="background:${c.tagBg};color:${c.tagColor};">${c.tag}</span>
+          </div>
+          <div class="course-name">
+            ${unlocked ? '' : '🔒 '}${c.name}
+            ${isFreshUnlock ? '<span class="new-unlock-tag">NEW!</span>' : ''}
+          </div>
           <div class="course-meta">거리 ${km} km · 체크포인트 ${c.checkpointFractions.length}개<br/>${c.desc}</div>
-          <div class="course-best">${best !== null ? '🏆 최고 기록 ' + formatTime(best) : '미완주 코스'}</div>
+          ${footerHtml}
         `;
+
         card.addEventListener('click', () => {
+          if (!unlocked) {
+            card.classList.remove('shake');
+            void card.offsetWidth;
+            card.classList.add('shake');
+            ui.lockHintMsg.textContent = `🔒 STAGE ${c.stage} (${c.name})은(는) ${getCourseUnlockReason(c)}됩니다.`;
+            sound.playScrape();
+            return;
+          }
+          if (!profile.seenUnlocked.includes(c.id)) {
+            profile.seenUnlocked.push(c.id);
+            saveProfile();
+          }
           activeCourseIndex = idx;
+          ui.lockHintMsg.textContent = '';
           renderCourseCards();
+          updateStartButtonLabel();
           buildWorld(COURSES[activeCourseIndex]);
           resetPlayerToStart();
         });
@@ -1944,17 +2480,55 @@
     function showTitleModal() {
       currentState = STATE.TITLE;
       ui.overlay.classList.remove('hidden');
-      ui.modalBadge.textContent = 'POINT-TO-POINT DRIVING';
+      ui.modalBadge.textContent = 'CAREER STAGE PROGRESSION';
       ui.modalTitle.textContent = 'DESTINATION DRIVE 3D';
-      ui.modalDesc.textContent = '직접 핸들을 잡고 커브길과 교통 차량 사이를 주행해 체크포인트를 통과하고, 제한 시간 안에 목적지까지 완주하세요!';
+      ui.modalDesc.textContent = '각 스테이지의 목적지까지 완주해 경험치를 얻고 레벨업하며 다음 코스를 단계별로 잠금 해제하세요!';
+      ui.driverProfile.style.display = 'flex';
       ui.courseGrid.style.display = 'grid';
+      ui.lockHintMsg.style.display = 'block';
       ui.resultBox.style.display = 'none';
+
+      renderDriverProfile();
       renderCourseCards();
 
-      ui.modalButtons.innerHTML = `<button class="btn" id="btn-start-drive">선택한 코스 주행 시작</button>`;
+      ui.modalButtons.innerHTML = `<button class="btn" id="btn-start-drive"></button>`;
+      updateStartButtonLabel();
       document.getElementById('btn-start-drive').addEventListener('click', () => {
         sound.init();
         startCourse(activeCourseIndex);
+      });
+    }
+
+    function buildXpRewardHtml(xpRes) {
+      const unlockHtml = xpRes.newlyUnlocked.map(c =>
+        `<div class="unlock-banner">🔓 NEW COURSE UNLOCKED! STAGE ${c.stage} · ${c.name} 해금!</div>`
+      ).join('');
+      const lvUpHtml = xpRes.leveledUp
+        ? `<div class="levelup-banner">⭐ LEVEL UP! Lv.${xpRes.prevLevel} → Lv.${xpRes.newInfo.level} (${xpRes.newInfo.title}) · 차량 튜닝 +${getDriverTuning().bonusPct}%</div>`
+        : '';
+      return `
+        ${lvUpHtml}
+        ${unlockHtml}
+        <div class="xp-reward-panel">
+          <div class="xp-reward-top">
+            <span class="xp-gain-total">+${xpRes.gainedXp} XP 획득!</span>
+            <span class="xp-breakdown">${xpRes.breakdown}</span>
+          </div>
+          <div class="driver-xp-row">
+            <span>Lv.${xpRes.newInfo.level} ${xpRes.newInfo.title}</span>
+            <span>${xpRes.newInfo.inLevel} / ${xpRes.newInfo.needed} XP</span>
+          </div>
+          <div class="xp-track">
+            <div class="xp-fill" id="result-xp-fill" style="width:0%;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function animateResultXpBar(targetPct) {
+      requestAnimationFrame(() => {
+        const el = document.getElementById('result-xp-fill');
+        if (el) el.style.width = `${targetPct.toFixed(1)}%`;
       });
     }
 
@@ -1966,7 +2540,9 @@
       }
 
       ui.overlay.classList.remove('hidden');
+      ui.driverProfile.style.display = 'none';
       ui.courseGrid.style.display = 'none';
+      ui.lockHintMsg.style.display = 'none';
 
       if (next === STATE.PAUSED) {
         ui.modalBadge.textContent = 'PAUSED';
@@ -1982,13 +2558,17 @@
         document.getElementById('btn-restart').onclick = () => startCourse(activeCourseIndex);
         document.getElementById('btn-menu').onclick = () => showTitleModal();
       } else if (next === STATE.GAME_OVER) {
-        const pct = Math.min(99, Math.floor((player.s / route.totalLength) * 100));
+        const progress = Math.max(0, Math.min(0.99, player.s / route.totalLength));
+        const pct = Math.min(99, Math.floor(progress * 100));
         const remKm = Math.max(0, (route.totalLength - player.s) / 1000).toFixed(2);
+        const xpRes = grantCourseResult(route.course, false, { progress });
+        if (xpRes.leveledUp) sound.playLevelUp();
+
         ui.modalBadge.textContent = 'DRIVE FAILED';
         ui.modalTitle.textContent = reason === 'time' ? '제한 시간 초과!' : '차량 파손!';
         ui.modalDesc.textContent = reason === 'time'
-          ? '목적지에 도착하기 전에 시간이 모두 소진되었습니다.'
-          : '연속 충돌로 차량 내구도가 바닥나 더 이상 주행할 수 없습니다.';
+          ? '목적지에 도착하기 전에 시간이 모두 소진되었습니다. 주행 경험치는 누적됩니다!'
+          : '연속 충돌로 차량 내구도가 바닥나 더 이상 주행할 수 없습니다. 주행 경험치는 누적됩니다!';
 
         ui.resultBox.style.display = 'flex';
         ui.resultBox.innerHTML = `
@@ -1998,7 +2578,10 @@
             <div class="result-stat"><div class="result-stat-label">주행 시간</div><div class="result-stat-val">${formatTime(player.elapsed)}</div></div>
             <div class="result-stat"><div class="result-stat-label">최고 속도</div><div class="result-stat-val">${Math.round(player.maxSpeedKmh)} km/h</div></div>
           </div>
+          ${buildXpRewardHtml(xpRes)}
         `;
+        animateResultXpBar(xpRes.newInfo.pct);
+
         ui.modalButtons.innerHTML = `
           <button class="btn" id="btn-retry">다시 도전 (R)</button>
           <button class="btn btn-secondary" id="btn-menu">코스 선택</button>
@@ -2007,7 +2590,6 @@
         document.getElementById('btn-menu').onclick = () => showTitleModal();
       } else if (next === STATE.FINISHED) {
         const avgKmh = player.speedTicks > 0 ? Math.round(player.speedSum / player.speedTicks) : 0;
-        const isNewBest = saveBestTime(route.course.id, player.elapsed);
         // 등급 산정: 남은 시간 + 내구도 + 무충돌 보너스
         const scoreVal = player.hp * 0.6 + player.timeLeft * 1.4 - player.crashes * 8;
         let grade = 'C', gradeBg = 'linear-gradient(135deg, #64748b, #94a3b8)';
@@ -2015,31 +2597,46 @@
         else if (scoreVal >= 66) { grade = 'A'; gradeBg = 'linear-gradient(135deg, #0ea5e9, #38bdf8)'; }
         else if (scoreVal >= 46) { grade = 'B'; gradeBg = 'linear-gradient(135deg, #10b981, #4ade80)'; }
 
-        ui.modalBadge.textContent = 'DESTINATION REACHED!';
+        const xpRes = grantCourseResult(route.course, true, { elapsed: player.elapsed, grade });
+        if (xpRes.leveledUp) {
+          setTimeout(() => sound.playLevelUp(), 420);
+        }
+
+        ui.modalBadge.textContent = `STAGE ${route.course.stage} COMPLETE!`;
         ui.modalTitle.textContent = `🏁 ${route.course.name} 완주!`;
         ui.modalDesc.textContent = `목적지에 성공적으로 도착했습니다! 훌륭한 운전 실력이네요.`;
 
         ui.resultBox.style.display = 'flex';
         ui.resultBox.innerHTML = `
           <div class="grade-circle" style="background:${gradeBg};">${grade}</div>
-          ${isNewBest ? '<div class="new-record-pill">🏆 NEW BEST RECORD!</div>' : ''}
+          ${xpRes.isNewBest ? '<div class="new-record-pill">🏆 NEW BEST RECORD!</div>' : ''}
           <div class="stats-grid">
             <div class="result-stat"><div class="result-stat-label">완주 시간</div><div class="result-stat-val">${formatTime(player.elapsed)}</div></div>
             <div class="result-stat"><div class="result-stat-label">평균 속도</div><div class="result-stat-val">${avgKmh} km/h</div></div>
             <div class="result-stat"><div class="result-stat-label">최고 속도</div><div class="result-stat-val">${Math.round(player.maxSpeedKmh)} km/h</div></div>
             <div class="result-stat"><div class="result-stat-label">남은 내구도</div><div class="result-stat-val">${Math.round(player.hp)}% (${player.crashes}충돌)</div></div>
           </div>
+          ${buildXpRewardHtml(xpRes)}
         `;
+        animateResultXpBar(xpRes.newInfo.pct);
 
-        const hasNext = activeCourseIndex < COURSES.length - 1;
+        const nextIdx = activeCourseIndex + 1;
+        const canPlayNext = nextIdx < COURSES.length && isCourseUnlocked(COURSES[nextIdx]);
+        const nextLabel = canPlayNext
+          ? `🔓 다음 스테이지 도전 (STAGE ${COURSES[nextIdx].stage}) →`
+          : '';
         ui.modalButtons.innerHTML = `
-          ${hasNext ? '<button class="btn" id="btn-next-course">다음 코스 도전 →</button>' : ''}
-          <button class="btn ${hasNext ? 'btn-secondary' : ''}" id="btn-replay">다시 주행 (R)</button>
+          ${canPlayNext ? `<button class="btn" id="btn-next-course">${nextLabel}</button>` : ''}
+          <button class="btn ${canPlayNext ? 'btn-secondary' : ''}" id="btn-replay">다시 주행 (R)</button>
           <button class="btn btn-secondary" id="btn-menu">코스 선택</button>
         `;
-        if (hasNext) {
+        if (canPlayNext) {
           document.getElementById('btn-next-course').onclick = () => {
-            activeCourseIndex++;
+            activeCourseIndex = nextIdx;
+            if (!profile.seenUnlocked.includes(COURSES[nextIdx].id)) {
+              profile.seenUnlocked.push(COURSES[nextIdx].id);
+              saveProfile();
+            }
             startCourse(activeCourseIndex);
           };
         }
@@ -2086,7 +2683,8 @@
       camera.position.set(player.x + backX, player.y + 4.0, player.z + backZ);
       camera.lookAt(player.x - Math.sin(player.heading) * 16, player.y + 1.4, player.z - Math.cos(player.heading) * 16);
 
-      ui.courseName.textContent = route.course.name;
+      ui.courseName.textContent = `STAGE ${route.course.stage} · ${route.course.name}`;
+      ui.hudDriverLv.textContent = `Lv.${getLevelInfo().level}`;
       ui.wrongWayWarn.classList.remove('visible');
       ui.offroadWarn.classList.remove('visible');
       rebuildProgressPins();
@@ -2094,11 +2692,19 @@
     }
 
     function startCourse(index) {
+      if (!isCourseUnlocked(COURSES[index])) {
+        showTitleModal();
+        return;
+      }
       activeCourseIndex = index;
+      if (!profile.seenUnlocked.includes(COURSES[index].id)) {
+        profile.seenUnlocked.push(COURSES[index].id);
+        saveProfile();
+      }
       buildWorld(COURSES[activeCourseIndex]);
       resetPlayerToStart();
       setState(STATE.PLAYING);
-      showCheckpointToast(`🏁 ${route.course.name} 출발! 목적지까지 완주하세요`);
+      showCheckpointToast(`🏁 STAGE ${route.course.stage} · ${route.course.name} 출발!`);
     }
 
     // =========================================================
@@ -2228,9 +2834,12 @@
       if (player.scrapeCooldown > 0) player.scrapeCooldown -= dt;
       if (player.shakeTimer > 0) player.shakeTimer -= dt;
 
-      // 1) 가속 / 제동 / 언덕 경사 / 오프로드 저항
-      const speedRatio = Math.min(1, Math.abs(player.speed) / PHYSICS.maxSpeed);
-      const accelCurve = PHYSICS.baseAccel * (1.0 - speedRatio * 0.55);
+      // 1) 가속 / 제동 / 언덕 경사 / 오프로드 저항 (드라이버 레벨 튜닝 보너스 반영)
+      const tuning = getDriverTuning();
+      const effectiveMaxSpeed = PHYSICS.maxSpeed * tuning.speedMult;
+      const effectiveBaseAccel = PHYSICS.baseAccel * tuning.accelMult;
+      const speedRatio = Math.min(1, Math.abs(player.speed) / effectiveMaxSpeed);
+      const accelCurve = effectiveBaseAccel * (1.0 - speedRatio * 0.55);
 
       if (input.handbrake) {
         const hb = PHYSICS.handbrakeForce * dt;
@@ -2241,7 +2850,7 @@
         else player.speed += accelCurve * dt;
       } else if (input.backward) {
         if (player.speed > 0.5) player.speed -= PHYSICS.brakeForce * dt;
-        else player.speed -= PHYSICS.baseAccel * 0.55 * dt;
+        else player.speed -= effectiveBaseAccel * 0.55 * dt;
       } else {
         const drag = (PHYSICS.rollingDrag + PHYSICS.aeroDrag * player.speed * Math.abs(player.speed)) * dt;
         if (player.speed > 0) player.speed = Math.max(0, player.speed - drag);
@@ -2256,7 +2865,7 @@
         player.speed -= Math.sign(player.speed) * PHYSICS.offroadDrag * dt;
       }
 
-      player.speed = Math.max(PHYSICS.maxReverse, Math.min(PHYSICS.maxSpeed, player.speed));
+      player.speed = Math.max(PHYSICS.maxReverse, Math.min(effectiveMaxSpeed, player.speed));
 
       // 브레이크등 발광
       playerCar.userData.tailMat.color.setHex(
