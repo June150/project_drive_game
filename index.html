@@ -380,7 +380,7 @@
       .speed-panel { min-width: 170px; padding: 10px 14px; }
     }
 
-    /* 오버레이 (타이틀 / 일시정지 / 게임오버 / 완주) */
+    /* 오버레이 (홈 / 코스 선택 / 상점 / 일시정지 / 게임오버 / 완주) */
     #overlay {
       position: fixed;
       inset: 0;
@@ -391,8 +391,276 @@
       justify-content: center;
       z-index: 15;
       padding: 20px;
+      transition: background 0.25s ease;
+    }
+    #overlay.shop-mode {
+      background: rgba(2, 6, 23, 0.42);
+      backdrop-filter: blur(2px);
+      align-items: flex-end;
+      padding-bottom: 24px;
+    }
+    #overlay.shop-mode .modal-card {
+      background: rgba(15, 23, 42, 0.88);
+      max-height: 68vh;
     }
     #overlay.hidden { display: none; }
+
+    /* 화면 상단 네비게이션 헤더 (코스 선택 / 상점 전용) */
+    .screen-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      flex-wrap: wrap;
+    }
+    .screen-nav-left, .screen-nav-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-chip-btn {
+      pointer-events: auto;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.32);
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .nav-chip-btn:hover { border-color: #38bdf8; color: #ffffff; }
+    .coin-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1.5px solid rgba(250, 204, 21, 0.55);
+      color: #fde047;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 홈 대시보드 요약 카드 */
+    .home-summary {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .home-summary { grid-template-columns: 1fr; }
+    }
+    .summary-card {
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .summary-label { font-size: 11px; color: #94a3b8; font-weight: 700; text-transform: uppercase; letter-spacing: 0.6px; }
+    .summary-val { font-size: 20px; font-weight: 900; color: #f8fafc; font-variant-numeric: tabular-nums; }
+    .summary-sub { font-size: 12px; color: #38bdf8; font-weight: 600; }
+
+    /* 상점 컨테이너 */
+    .shop-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      text-align: left;
+    }
+    .shop-tabs {
+      display: flex;
+      gap: 8px;
+      width: 100%;
+    }
+    .shop-tab {
+      flex: 1;
+      pointer-events: auto;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      color: #94a3b8;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .shop-tab.active {
+      background: rgba(14, 165, 233, 0.2);
+      border-color: #38bdf8;
+      color: #f8fafc;
+    }
+    .upgrade-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .upgrade-grid { grid-template-columns: 1fr; }
+    }
+    .upgrade-card {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .upgrade-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .upgrade-title { font-size: 16px; font-weight: 800; color: #f8fafc; }
+    .upgrade-lv { font-size: 12px; font-weight: 800; color: #38bdf8; background: rgba(56, 189, 248, 0.15); padding: 2px 8px; border-radius: 99px; }
+    .upgrade-desc { font-size: 12px; color: #94a3b8; line-height: 1.45; }
+    .upgrade-stat-preview {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.75);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+    .pip-row { display: flex; gap: 6px; }
+    .pip {
+      flex: 1;
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .pip.filled {
+      background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+      border-color: #38bdf8;
+    }
+    .pip.filled.dur {
+      background: linear-gradient(90deg, #16a34a, #4ade80);
+      border-color: #4ade80;
+    }
+    .shop-buy-btn {
+      pointer-events: auto;
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 9px;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      background: linear-gradient(135deg, #d97706, #eab308);
+      color: #0f172a;
+      transition: filter 0.12s ease, transform 0.12s ease;
+    }
+    .shop-buy-btn:hover:not(:disabled) { filter: brightness(1.1); transform: translateY(-1px); }
+    .shop-buy-btn:disabled {
+      background: rgba(51, 65, 85, 0.75);
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .shop-buy-btn.equipped {
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid #4ade80;
+      color: #86efac;
+    }
+    .shop-buy-btn.equip-ready {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+    }
+
+    /* 외형 섹션 (도색 + 바디 킷) */
+    .shop-section-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #94a3b8;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .paint-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+      gap: 8px;
+    }
+    .paint-card {
+      pointer-events: auto;
+      background: rgba(30, 41, 59, 0.75);
+      border: 2px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 9px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .paint-card:hover { border-color: rgba(56, 189, 248, 0.65); transform: translateY(-1px); }
+    .paint-card.active { border-color: #4ade80; background: rgba(34, 197, 94, 0.14); }
+    .paint-swatch {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+    }
+    .paint-name { font-size: 11px; font-weight: 700; color: #f8fafc; }
+    .paint-price { font-size: 11px; font-weight: 800; color: #fde047; }
+    .paint-price.owned { color: #86efac; }
+
+    .body-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .body-grid { grid-template-columns: 1fr; }
+    }
+    .body-card {
+      background: rgba(30, 41, 59, 0.78);
+      border: 2px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .body-card.active { border-color: #4ade80; background: rgba(34, 197, 94, 0.12); }
+    .body-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .body-name { font-size: 14px; font-weight: 800; color: #f8fafc; }
+    .body-desc { font-size: 11.5px; color: #94a3b8; line-height: 1.4; }
+    .shop-msg {
+      min-height: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde047;
+      text-align: center;
+    }
+    .coin-reward-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #fde047;
+      background: rgba(234, 179, 8, 0.18);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
 
     .modal-card {
       width: 100%;
@@ -866,18 +1134,27 @@
   <!-- 오버레이 -->
   <div id="overlay">
     <div class="modal-card">
+      <!-- 상단 화면 네비게이션 (코스 선택 / 상점 전용) -->
+      <div class="screen-header" id="screen-header" style="display:none;"></div>
+
       <div class="modal-badge" id="modal-badge">POINT-TO-POINT DRIVING</div>
       <h1 class="modal-title" id="modal-title">DESTINATION DRIVE 3D</h1>
       <p class="modal-desc" id="modal-desc">
         직접 핸들을 잡고 커브길과 교통 차량 사이를 주행해 체크포인트를 통과하고, 제한 시간 안에 목적지까지 완주하세요!
       </p>
 
-      <!-- 드라이버 레벨 & 경험치 바 (타이틀 전용) -->
+      <!-- 드라이버 레벨 & 경험치 바 -->
       <div class="driver-profile" id="driver-profile"></div>
 
-      <!-- 코스 선택 그리드 (타이틀 전용) -->
+      <!-- 홈 대시보드 요약 (메인 홈 전용) -->
+      <div class="home-summary" id="home-summary" style="display:none;"></div>
+
+      <!-- 코스 선택 그리드 (코스 선택 전용) -->
       <div class="course-grid" id="course-grid"></div>
       <div class="lock-hint-msg" id="lock-hint-msg"></div>
+
+      <!-- 상점 컨테이너 (상점 전용) -->
+      <div class="shop-container" id="shop-container" style="display:none;"></div>
 
       <!-- 완주/실패 결과 (결과 전용) -->
       <div class="result-box" id="result-box" style="display:none;"></div>
@@ -902,6 +1179,8 @@
         reqPrev: null,
         baseXp: 100,
         firstClearXp: 25,
+        baseCoins: 100,
+        firstClearCoins: 50,
         name: '해안 드라이브',
         tag: '낮 · 초급',
         tagBg: 'rgba(14, 165, 233, 0.22)',
@@ -950,6 +1229,8 @@
         reqPrev: 'coastal',
         baseXp: 145,
         firstClearXp: 35,
+        baseCoins: 160,
+        firstClearCoins: 75,
         name: '단풍 산악로',
         tag: '노을 · 중급',
         tagBg: 'rgba(245, 158, 11, 0.22)',
@@ -1001,6 +1282,8 @@
         reqPrev: 'mountain',
         baseXp: 195,
         firstClearXp: 45,
+        baseCoins: 230,
+        firstClearCoins: 100,
         name: '네온 야간 고속도로',
         tag: '야간 · 상급',
         tagBg: 'rgba(168, 85, 247, 0.24)',
@@ -1052,6 +1335,8 @@
         reqPrev: 'night',
         baseXp: 260,
         firstClearXp: 60,
+        baseCoins: 320,
+        firstClearCoins: 150,
         name: '설산 알프스 패스',
         tag: '설원 · 마스터',
         tagBg: 'rgba(103, 232, 249, 0.24)',
@@ -1118,6 +1403,8 @@
 
     const STATE = {
       TITLE: 'TITLE',
+      COURSES: 'COURSES',
+      SHOP: 'SHOP',
       PLAYING: 'PLAYING',
       PAUSED: 'PAUSED',
       GAME_OVER: 'GAME_OVER',
@@ -1397,6 +1684,7 @@
       playCheckpoint() { this.playTone([587.3, 880, 1174.6], 0.2, 'triangle', 0.085); }
       playFinish() { this.playTone([523.25, 659.25, 783.99, 1046.5], 0.34, 'triangle', 0.11); }
       playLevelUp() { this.playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.3, 'sine', 0.11); }
+      playBuy() { this.playTone([783.99, 1046.5, 1318.5], 0.16, 'triangle', 0.09); }
 
       // 실제 차량 충돌 느낌의 저역 충격음 + 필터 노이즈
       playCrash() {
@@ -1467,13 +1755,73 @@
       '전설의 드라이버'
     ];
     const GRADE_XP = { S: 55, A: 38, B: 22, C: 12 };
+    const GRADE_COINS = { S: 90, A: 60, B: 35, C: 15 };
     const GRADE_ORDER = { C: 1, B: 2, A: 3, S: 4 };
+
+    // 상점 업그레이드 & 외형 카탈로그
+    const UPGRADE_SPECS = {
+      speed: {
+        maxLevel: 5,
+        costs: [120, 220, 360, 540, 780],
+        speedBonusPerLv: 0.05,   // 레벨당 최고속도 +5%
+        accelBonusPerLv: 0.06    // 레벨당 가속력 +6%
+      },
+      durability: {
+        maxLevel: 5,
+        costs: [100, 190, 320, 480, 700],
+        maxHpByLv: [100, 125, 150, 175, 200, 230],
+        dmgReductionPerLv: 0.06  // 레벨당 충돌 피해 -6%
+      }
+    };
+
+    const CAR_PAINTS = [
+      { id: 'sky',      name: '스카이 블루', hex: 0x0ea5e9, css: '#0ea5e9', price: 0 },
+      { id: 'red',      name: '레이싱 레드', hex: 0xe11d48, css: '#e11d48', price: 80 },
+      { id: 'gold',     name: '선셋 골드',   hex: 0xf59e0b, css: '#f59e0b', price: 120 },
+      { id: 'emerald',  name: '에메랄드',    hex: 0x10b981, css: '#10b981', price: 140 },
+      { id: 'purple',   name: '팬텀 퍼플',   hex: 0x8b5cf6, css: '#8b5cf6', price: 180 },
+      { id: 'pearl',    name: '펄 화이트',   hex: 0xf1f5f9, css: '#f1f5f9', price: 200 },
+      { id: 'obsidian', name: '매트 블랙',   hex: 0x1e293b, css: '#1e293b', price: 260 }
+    ];
+
+    const CAR_BODIES = [
+      {
+        id: 'coupe',
+        name: '스포츠 쿠페 (기본)',
+        desc: '균형 잡힌 에어로 쿠페와 기본 리어 스포일러 구성입니다.',
+        price: 0
+      },
+      {
+        id: 'gt',
+        name: 'GT 레이서 에어로 킷',
+        desc: '대형 하이-마운트 GT 리어 윙, 프론트 스플리터, 보닛 듀얼 레이싱 스트라이프를 장착합니다.',
+        price: 240
+      },
+      {
+        id: 'cyber',
+        name: '사이버 네온 에디션',
+        desc: '차체 하부 시안 언더글로우, 사이드 네온 라인, 루프 인테이크 & LED 리어 라이트바를 장착합니다.',
+        price: 360
+      },
+      {
+        id: 'muscle',
+        name: '헤비 머슬 SUV',
+        desc: '와이드 오버펜더 차체, 강화 프론트 불바(범퍼), 루프 랙, 대형 오프로드 휠로 외형을 변신합니다.',
+        price: 450
+      }
+    ];
 
     function createDefaultProfile() {
       return {
         totalXp: 0,
+        coins: 0,
         cleared: {},           // { [courseId]: { bestTime, bestGrade, clears } }
-        seenUnlocked: ['coastal']
+        seenUnlocked: ['coastal'],
+        upgrades: { speed: 0, durability: 0 },
+        ownedPaints: ['sky'],
+        equippedPaint: 'sky',
+        ownedBodies: ['coupe'],
+        equippedBody: 'coupe'
       };
     }
 
@@ -1481,11 +1829,21 @@
       try {
         const raw = localStorage.getItem(PROFILE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
+          const p = JSON.parse(raw);
+          const def = createDefaultProfile();
           return {
-            totalXp: Number(parsed.totalXp) || 0,
-            cleared: parsed.cleared && typeof parsed.cleared === 'object' ? parsed.cleared : {},
-            seenUnlocked: Array.isArray(parsed.seenUnlocked) ? parsed.seenUnlocked : ['coastal']
+            totalXp: Number(p.totalXp) || 0,
+            coins: Number(p.coins) || 0,
+            cleared: p.cleared && typeof p.cleared === 'object' ? p.cleared : {},
+            seenUnlocked: Array.isArray(p.seenUnlocked) ? p.seenUnlocked : def.seenUnlocked,
+            upgrades: {
+              speed: Math.min(UPGRADE_SPECS.speed.maxLevel, Math.max(0, Number(p.upgrades?.speed) || 0)),
+              durability: Math.min(UPGRADE_SPECS.durability.maxLevel, Math.max(0, Number(p.upgrades?.durability) || 0))
+            },
+            ownedPaints: Array.isArray(p.ownedPaints) && p.ownedPaints.length ? p.ownedPaints : def.ownedPaints,
+            equippedPaint: p.equippedPaint || def.equippedPaint,
+            ownedBodies: Array.isArray(p.ownedBodies) && p.ownedBodies.length ? p.ownedBodies : def.ownedBodies,
+            equippedBody: p.equippedBody || def.equippedBody
           };
         }
       } catch {}
@@ -1524,12 +1882,31 @@
 
     function getDriverTuning() {
       const { level } = getLevelInfo();
-      const bonusSteps = Math.min(5, level - 1); // 최대 +12.5% 튜닝 보너스
+      const bonusSteps = Math.min(5, level - 1); // 레벨당 +2.5% (최대 +12.5%)
+      const spdLv = profile.upgrades.speed;
+      const durLv = profile.upgrades.durability;
+
+      const speedMult = 1 + bonusSteps * 0.025 + spdLv * UPGRADE_SPECS.speed.speedBonusPerLv;
+      const accelMult = 1 + bonusSteps * 0.03 + spdLv * UPGRADE_SPECS.speed.accelBonusPerLv;
+      const maxHp = UPGRADE_SPECS.durability.maxHpByLv[durLv] || 100;
+      const damageMult = Math.max(0.65, 1 - durLv * UPGRADE_SPECS.durability.dmgReductionPerLv);
+
       return {
-        speedMult: 1 + bonusSteps * 0.025,
-        accelMult: 1 + bonusSteps * 0.03,
-        bonusPct: Math.round(bonusSteps * 2.5)
+        speedMult,
+        accelMult,
+        maxHp,
+        damageMult,
+        topSpeedKmh: Math.round(PHYSICS.maxSpeed * speedMult * 3.6),
+        bonusPct: Math.round((speedMult - 1) * 100)
       };
+    }
+
+    function getEquippedPaintObj() {
+      return CAR_PAINTS.find(p => p.id === profile.equippedPaint) || CAR_PAINTS[0];
+    }
+
+    function getEquippedBodyObj() {
+      return CAR_BODIES.find(b => b.id === profile.equippedBody) || CAR_BODIES[0];
     }
 
     function isCourseUnlocked(course, prof = profile) {
@@ -1563,17 +1940,25 @@
       const prevUnlockedIds = COURSES.filter(c => isCourseUnlocked(c)).map(c => c.id);
 
       let gainedXp = 0;
+      let gainedCoins = 0;
       const breakdown = [];
+      const coinBreakdown = [];
       let isNewBest = false;
 
       if (completed) {
         const isFirstClear = !profile.cleared[course.id];
         const gradeBonus = GRADE_XP[details.grade] || 12;
+        const gradeCoins = GRADE_COINS[details.grade] || 15;
         gainedXp = course.baseXp + gradeBonus + (isFirstClear ? course.firstClearXp : 0);
+        gainedCoins = course.baseCoins + gradeCoins + (isFirstClear ? course.firstClearCoins : 0);
 
         breakdown.push(`완주 +${course.baseXp}`);
         breakdown.push(`${details.grade}등급 +${gradeBonus}`);
         if (isFirstClear) breakdown.push(`첫 완주 +${course.firstClearXp}`);
+
+        coinBreakdown.push(`완주 +${course.baseCoins}C`);
+        coinBreakdown.push(`${details.grade}등급 +${gradeCoins}C`);
+        if (isFirstClear) coinBreakdown.push(`첫 완주 +${course.firstClearCoins}C`);
 
         const prevRec = profile.cleared[course.id];
         if (!prevRec || details.elapsed < prevRec.bestTime) {
@@ -1587,13 +1972,16 @@
           clears: (prevRec ? prevRec.clears : 0) + 1
         };
       } else {
-        // 미완주라도 진행률 비례 연습 경험치 지급
+        // 미완주라도 진행률 비례 연습 경험치 & 소량 코인 지급
         const pct = Math.max(0, Math.min(0.95, details.progress || 0));
         gainedXp = Math.max(10, Math.round(course.baseXp * 0.4 * pct));
+        gainedCoins = Math.max(10, Math.round(course.baseCoins * 0.25 * pct));
         breakdown.push(`주행 경험치 (${Math.round(pct * 100)}%) +${gainedXp}`);
+        coinBreakdown.push(`주행 보상 +${gainedCoins}C`);
       }
 
       profile.totalXp += gainedXp;
+      profile.coins += gainedCoins;
       const newInfo = getLevelInfo();
       const leveledUp = newInfo.level > prevLevel;
       const newlyUnlocked = COURSES.filter(
@@ -1603,7 +1991,9 @@
       saveProfile();
       return {
         gainedXp,
+        gainedCoins,
         breakdown: breakdown.join(' · '),
+        coinBreakdown: coinBreakdown.join(' · '),
         prevLevel,
         newInfo,
         leveledUp,
@@ -1616,9 +2006,10 @@
       profile = createDefaultProfile();
       saveProfile();
       activeCourseIndex = 0;
+      rebuildPlayerCarMesh();
       buildWorld(COURSES[0]);
       resetPlayerToStart();
-      showTitleModal();
+      showHomeModal();
     }
 
     function formatTime(sec) {
@@ -1761,27 +2152,35 @@
     const checkeredTexture = createCheckeredTexture();
 
     // =========================================================
-    // 5. 차량 3D 메쉬 빌더 (플레이어 & AI 트래픽 공용)
+    // 5. 차량 3D 메쉬 빌더 (플레이어 외형 커스터마이징 & AI 트래픽 공용)
     // =========================================================
-    function createCarMesh(colorHex, isPlayer = false) {
+    function createCarMesh(colorHex, isPlayer = false, bodyStyle = 'coupe') {
       const car = new THREE.Group();
+      const isMuscle = isPlayer && bodyStyle === 'muscle';
+      const isGT = isPlayer && bodyStyle === 'gt';
+      const isCyber = isPlayer && bodyStyle === 'cyber';
+
+      const bodyW = isMuscle ? 2.28 : 2.05;
+      const bodyH = isMuscle ? 0.86 : 0.68;
+      const bodyL = isMuscle ? 4.65 : 4.45;
+      const bodyY = isMuscle ? 0.82 : 0.66;
 
       // 메인 차체
       const bodyMat = new THREE.MeshStandardMaterial({
         color: colorHex,
-        metalness: 0.55,
-        roughness: 0.28
+        metalness: isCyber ? 0.72 : 0.55,
+        roughness: isCyber ? 0.2 : 0.28
       });
-      const body = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.68, 4.45), bodyMat);
-      body.position.y = 0.66;
+      const body = new THREE.Mesh(new THREE.BoxGeometry(bodyW, bodyH, bodyL), bodyMat);
+      body.position.y = bodyY;
       body.castShadow = true;
       body.receiveShadow = true;
       car.add(body);
 
       // 보닛/전면 경사 디테일
-      const hood = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.2, 1.4), bodyMat);
-      hood.position.set(0, 0.96, -1.25);
-      hood.rotation.x = 0.08;
+      const hood = new THREE.Mesh(new THREE.BoxGeometry(bodyW - 0.16, 0.2, 1.45), bodyMat);
+      hood.position.set(0, bodyY + bodyH * 0.44, -1.25);
+      hood.rotation.x = isMuscle ? 0.03 : 0.08;
       car.add(hood);
 
       // 캐빈 (유리창 영역)
@@ -1790,39 +2189,138 @@
         metalness: 0.85,
         roughness: 0.14
       });
-      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.72, 0.56, 2.15), cabinMat);
-      cabin.position.set(0, 1.24, 0.18);
+      const cabinH = isMuscle ? 0.68 : 0.56;
+      const cabinL = isMuscle ? 2.55 : 2.15;
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(bodyW - 0.32, cabinH, cabinL), cabinMat);
+      cabin.position.set(0, bodyY + bodyH * 0.5 + cabinH * 0.46, isMuscle ? 0.25 : 0.18);
       cabin.castShadow = true;
       car.add(cabin);
 
-      // 플레이어 전용 리어 스포일러
+      // 플레이어 외형 스타일별 커스텀 파츠
       if (isPlayer) {
-        const spoiler = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.09, 0.34), bodyMat);
-        spoiler.position.set(0, 1.15, 2.02);
-        car.add(spoiler);
-        const legGeo = new THREE.BoxGeometry(0.1, 0.22, 0.16);
-        const legL = new THREE.Mesh(legGeo, cabinMat);
-        legL.position.set(-0.65, 1.03, 2.02);
-        const legR = legL.clone();
-        legR.position.x = 0.65;
-        car.add(legL, legR);
+        if (bodyStyle === 'coupe') {
+          // 기본 스포츠 쿠페 리어 스포일러
+          const spoiler = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.09, 0.34), bodyMat);
+          spoiler.position.set(0, 1.15, 2.02);
+          car.add(spoiler);
+          const legGeo = new THREE.BoxGeometry(0.1, 0.22, 0.16);
+          const legL = new THREE.Mesh(legGeo, cabinMat);
+          legL.position.set(-0.65, 1.03, 2.02);
+          const legR = legL.clone();
+          legR.position.x = 0.65;
+          car.add(legL, legR);
+        } else if (isGT) {
+          // GT 레이서: 하이-마운트 카본 대형 윙 + 프론트 스플리터 + 듀얼 레이싱 스트라이프 + 사이드 스커트
+          const carbonMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.65, roughness: 0.3 });
+          const gtWing = new THREE.Mesh(new THREE.BoxGeometry(2.38, 0.09, 0.48), carbonMat);
+          gtWing.position.set(0, 1.56, 2.08);
+          gtWing.rotation.x = 0.12;
+          car.add(gtWing);
+
+          const plateGeo = new THREE.BoxGeometry(0.07, 0.34, 0.54);
+          const plateL = new THREE.Mesh(plateGeo, bodyMat);
+          plateL.position.set(-1.19, 1.55, 2.08);
+          const plateR = plateL.clone();
+          plateR.position.x = 1.19;
+          car.add(plateL, plateR);
+
+          const strutGeo = new THREE.BoxGeometry(0.08, 0.58, 0.18);
+          const strutL = new THREE.Mesh(strutGeo, carbonMat);
+          strutL.position.set(-0.68, 1.26, 2.05);
+          const strutR = strutL.clone();
+          strutR.position.x = 0.68;
+          car.add(strutL, strutR);
+
+          // 프론트 스플리터 & 사이드 스커트
+          const splitter = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.09, 0.55), carbonMat);
+          splitter.position.set(0, 0.34, -2.28);
+          car.add(splitter);
+
+          const skirtGeo = new THREE.BoxGeometry(0.12, 0.14, 3.2);
+          const skL = new THREE.Mesh(skirtGeo, carbonMat);
+          skL.position.set(-1.07, 0.38, 0);
+          const skR = skL.clone();
+          skR.position.x = 1.07;
+          car.add(skL, skR);
+
+          // 보닛 & 루프 듀얼 레이싱 스트라이프
+          const stripeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+          [-0.22, 0.22].forEach(sx => {
+            const hoodStripe = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.03, 1.5), stripeMat);
+            hoodStripe.position.set(sx, 1.08, -1.25);
+            hoodStripe.rotation.x = 0.08;
+            const roofStripe = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.03, 2.1), stripeMat);
+            roofStripe.position.set(sx, 1.535, 0.18);
+            car.add(hoodStripe, roofStripe);
+          });
+        } else if (isCyber) {
+          // 사이버 네온: 하부 언더글로우 + 사이드 네온 스트립 + 미래형 루프 스쿱 + LED 리어 라이트바
+          const neonMat = new THREE.MeshBasicMaterial({ color: 0x22d3ee });
+          const accentMat = new THREE.MeshBasicMaterial({ color: 0xe879f9 });
+
+          const underL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.08, 3.9), neonMat);
+          underL.position.set(-1.04, 0.3, 0);
+          const underR = underL.clone();
+          underR.position.x = 1.04;
+          const underF = new THREE.Mesh(new THREE.BoxGeometry(2.02, 0.08, 0.1), neonMat);
+          underF.position.set(0, 0.3, -2.22);
+          const underB = underF.clone();
+          underB.position.z = 2.22;
+          car.add(underL, underR, underF, underB);
+
+          // 측면 사이버 엣지 라인
+          const sideGlowL = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.07, 4.1), accentMat);
+          sideGlowL.position.set(-1.04, 0.78, 0);
+          const sideGlowR = sideGlowL.clone();
+          sideGlowR.position.x = 1.04;
+          car.add(sideGlowL, sideGlowR);
+
+          // 루프 스쿱 & LED 리어 블레이드 윙
+          const scoop = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.2, 1.2), bodyMat);
+          scoop.position.set(0, 1.58, 0.28);
+          const bladeWing = new THREE.Mesh(new THREE.BoxGeometry(2.18, 0.08, 0.28), neonMat);
+          bladeWing.position.set(0, 1.24, 2.12);
+          car.add(scoop, bladeWing);
+        } else if (isMuscle) {
+          // 헤비 머슬 SUV: 강화 프론트 불바 + 루프 랙 + 서치라이트 + 리어 범퍼
+          const steelMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.75, roughness: 0.35 });
+          const bullbar = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.48, 0.22), steelMat);
+          bullbar.position.set(0, 0.68, -2.44);
+          const rearBar = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.3, 0.22), steelMat);
+          rearBar.position.set(0, 0.56, 2.38);
+          car.add(bullbar, rearBar);
+
+          // 루프 랙 & LED 라이트바
+          const rackL = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.12, 2.3), steelMat);
+          rackL.position.set(-0.76, 1.98, 0.25);
+          const rackR = rackL.clone();
+          rackR.position.x = 0.76;
+          const roofLed = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+          roofLed.position.set(0, 1.98, -0.82);
+          car.add(rackL, rackR, roofLed);
+        }
       }
 
       // 바퀴 4개 (앞바퀴는 피벗 그룹에 넣어 조향 회전 구현)
-      const wheelGeo = new THREE.CylinderGeometry(0.39, 0.39, 0.28, 16);
+      const wheelRadius = isMuscle ? 0.5 : 0.39;
+      const wheelWidth = isMuscle ? 0.36 : 0.28;
+      const wheelGeo = new THREE.CylinderGeometry(wheelRadius, wheelRadius, wheelWidth, 16);
       wheelGeo.rotateZ(Math.PI / 2);
       const wheelMat = new THREE.MeshStandardMaterial({ color: 0x0b0f19, roughness: 0.9 });
-      const rimGeo = new THREE.CylinderGeometry(0.21, 0.21, 0.3, 10);
+      const rimGeo = new THREE.CylinderGeometry(wheelRadius * 0.55, wheelRadius * 0.55, wheelWidth + 0.02, 10);
       rimGeo.rotateZ(Math.PI / 2);
-      const rimMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.8, roughness: 0.25 });
+      const rimColor = isCyber ? 0x22d3ee : isGT ? 0xfacc15 : 0xcbd5e1;
+      const rimMat = new THREE.MeshStandardMaterial({ color: rimColor, metalness: 0.82, roughness: 0.22 });
 
       car.userData.wheels = [];
       car.userData.frontPivots = [];
+      const wx = isMuscle ? 1.18 : 1.04;
+      const wz = isMuscle ? 1.48 : 1.36;
       const wheelSpecs = [
-        [-1.04, 0.39, -1.36, true],
-        [ 1.04, 0.39, -1.36, true],
-        [-1.04, 0.39,  1.36, false],
-        [ 1.04, 0.39,  1.36, false]
+        [-wx, wheelRadius, -wz, true],
+        [ wx, wheelRadius, -wz, true],
+        [-wx, wheelRadius,  wz, false],
+        [ wx, wheelRadius,  wz, false]
       ];
       wheelSpecs.forEach(([x, y, z, isFront]) => {
         const pivot = new THREE.Group();
@@ -1841,21 +2339,27 @@
 
       // 헤드라이트 (전면 -Z 방향)
       const headGeo = new THREE.BoxGeometry(0.42, 0.18, 0.08);
-      const headMat = new THREE.MeshBasicMaterial({ color: 0xfef9c3 });
+      const headMat = new THREE.MeshBasicMaterial({ color: isCyber ? 0x67e8f9 : 0xfef9c3 });
       const hL = new THREE.Mesh(headGeo, headMat);
-      hL.position.set(-0.68, 0.72, -2.23);
+      hL.position.set(-bodyW * 0.33, bodyY + 0.08, -bodyL / 2 - 0.01);
       const hR = hL.clone();
-      hR.position.x = 0.68;
+      hR.position.x = bodyW * 0.33;
       car.add(hL, hR);
 
       // 후미등 / 브레이크등 (후면 +Z 방향)
-      const tailGeo = new THREE.BoxGeometry(0.48, 0.17, 0.08);
+      const tailGeo = new THREE.BoxGeometry(isCyber ? 1.7 : 0.48, 0.17, 0.08);
       const tailMat = new THREE.MeshBasicMaterial({ color: 0x991b1b });
-      const tL = new THREE.Mesh(tailGeo, tailMat);
-      tL.position.set(-0.68, 0.74, 2.23);
-      const tR = tL.clone();
-      tR.position.x = 0.68;
-      car.add(tL, tR);
+      if (isCyber) {
+        const tBar = new THREE.Mesh(tailGeo, tailMat);
+        tBar.position.set(0, bodyY + 0.12, bodyL / 2 + 0.01);
+        car.add(tBar);
+      } else {
+        const tL = new THREE.Mesh(tailGeo, tailMat);
+        tL.position.set(-bodyW * 0.33, bodyY + 0.1, bodyL / 2 + 0.01);
+        const tR = tL.clone();
+        tR.position.x = bodyW * 0.33;
+        car.add(tL, tR);
+      }
       car.userData.tailMat = tailMat;
 
       // 플레이어 헤드라이트 스포트 조명 (야간 코스 가시성 확보)
@@ -1880,19 +2384,37 @@
       return car;
     }
 
-    const playerCar = createCarMesh(0x0ea5e9, true);
-    scene.add(playerCar);
-
-    // =========================================================
-    // 6. 코스 스플라인 & 3D 월드 빌더
-    // =========================================================
-    const UP = new THREE.Vector3(0, 1, 0);
-
     let activeCourseIndex = 0;
     let route = null;          // { samples, totalLength, ds, roadWidth, bounds, checkpoints }
     let trafficCars = [];
     let confettiParticles = null;
     let finishBeacon = null;
+
+    let playerCar = null;
+    function rebuildPlayerCarMesh() {
+      const prevPos = playerCar ? playerCar.position.clone() : new THREE.Vector3(0, 0, 0);
+      const prevRot = playerCar ? playerCar.rotation.clone() : new THREE.Euler(0, 0, 0, 'YXZ');
+      if (playerCar) scene.remove(playerCar);
+
+      const paintObj = getEquippedPaintObj();
+      const bodyObj = getEquippedBodyObj();
+      playerCar = createCarMesh(paintObj.hex, true, bodyObj.id);
+      playerCar.position.copy(prevPos);
+      playerCar.rotation.copy(prevRot);
+      scene.add(playerCar);
+
+      if (route && route.course) {
+        playerCar.userData.headlights.forEach(spot => {
+          spot.intensity = route.course.theme.night ? 3.8 : 0.0;
+        });
+      }
+    }
+    rebuildPlayerCarMesh();
+
+    // =========================================================
+    // 6. 코스 스플라인 & 3D 월드 빌더
+    // =========================================================
+    const UP = new THREE.Vector3(0, 1, 0);
 
     function buildCourseRoute(course) {
       const pts = course.controlPoints.map(([x, y, z]) => new THREE.Vector3(x, y, z));
@@ -2473,6 +2995,7 @@
       sampleIdx: 0,
       lateralOffset: 0,
       hp: 100,
+      maxHp: 100,
       damageCooldown: 0,
       scrapeCooldown: 0,
       shakeTimer: 0,
@@ -2485,7 +3008,8 @@
       speedSum: 0,
       speedTicks: 0,
       crashes: 0,
-      victoryOrbit: 0
+      victoryOrbit: 0,
+      shopOrbit: 0
     };
 
     const input = { forward: false, backward: false, left: false, right: false, handbrake: false };
@@ -2505,7 +3029,7 @@
       if (e.code === 'KeyP' && (currentState === STATE.PLAYING || currentState === STATE.PAUSED)) {
         setState(currentState === STATE.PLAYING ? STATE.PAUSED : STATE.PLAYING);
       }
-      if (e.code === 'KeyR' && currentState !== STATE.TITLE) {
+      if (e.code === 'KeyR' && [STATE.PLAYING, STATE.PAUSED, STATE.GAME_OVER, STATE.FINISHED].includes(currentState)) {
         startCourse(activeCourseIndex);
       }
     });
@@ -2562,12 +3086,15 @@
       offroadWarn: document.getElementById('offroad-warn'),
       damageFlash: document.getElementById('damage-flash'),
       overlay: document.getElementById('overlay'),
+      screenHeader: document.getElementById('screen-header'),
       modalBadge: document.getElementById('modal-badge'),
       modalTitle: document.getElementById('modal-title'),
       modalDesc: document.getElementById('modal-desc'),
       driverProfile: document.getElementById('driver-profile'),
+      homeSummary: document.getElementById('home-summary'),
       courseGrid: document.getElementById('course-grid'),
       lockHintMsg: document.getElementById('lock-hint-msg'),
+      shopContainer: document.getElementById('shop-container'),
       resultBox: document.getElementById('result-box'),
       modalButtons: document.getElementById('modal-buttons'),
       minimap: document.getElementById('minimap')
@@ -2598,6 +3125,9 @@
       setTimeout(() => { ui.damageFlash.style.opacity = '0'; }, 160);
     }
 
+    let activeShopTab = 'upgrade';
+    let shopNoticeText = '';
+
     function renderDriverProfile() {
       const info = getLevelInfo();
       const tuning = getDriverTuning();
@@ -2611,7 +3141,7 @@
           </div>
           <div>
             <div class="driver-rank-name">${info.title}</div>
-            <div class="driver-perk">개방 코스 ${unlockedCount}/${COURSES.length} · 튜닝 보너스 +${tuning.bonusPct}%</div>
+            <div class="driver-perk">개방 ${unlockedCount}/${COURSES.length} · 🪙 ${profile.coins.toLocaleString()} C · 최고 ${tuning.topSpeedKmh} km/h</div>
           </div>
         </div>
         <div class="driver-xp-wrap">
@@ -2623,11 +3153,11 @@
             <div class="xp-fill" style="width:${info.pct.toFixed(1)}%;"></div>
           </div>
         </div>
-        <button class="reset-link-btn" id="btn-reset-progress" title="레벨과 잠금해제 진행도를 초기화합니다">진행 초기화</button>
+        <button class="reset-link-btn" id="btn-reset-progress" title="레벨, 코인, 업그레이드, 잠금해제 기록을 초기화합니다">진행 초기화</button>
       `;
 
       document.getElementById('btn-reset-progress').onclick = () => {
-        if (confirm('드라이버 레벨, 경험치, 코스 잠금해제 기록을 모두 초기화할까요?')) {
+        if (confirm('드라이버 레벨, 코인, 상점 구매 내역 및 코스 잠금해제 기록을 모두 초기화할까요?')) {
           resetProgress();
         }
       };
@@ -2637,11 +3167,10 @@
       const btn = document.getElementById('btn-start-drive');
       if (!btn) return;
       const sel = COURSES[activeCourseIndex];
-      btn.textContent = `STAGE ${sel.stage} · ${sel.name} 주행 시작`;
+      btn.textContent = `▶ STAGE ${sel.stage} · ${sel.name} 주행 시작`;
     }
 
     function renderCourseCards() {
-      // 현재 선택된 코스가 잠겨 있다면 가장 높은 해금 코스로 자동 보정
       if (!isCourseUnlocked(COURSES[activeCourseIndex])) {
         activeCourseIndex = 0;
       }
@@ -2665,7 +3194,7 @@
         const footerHtml = unlocked
           ? `<div class="course-best">
                <span>${best !== null ? '🏆 ' + formatTime(best) + ' (' + bestGrade + '등급)' : '도전 가능 · 미완주'}</span>
-               <span class="course-xp-chip">+${c.baseXp} XP</span>
+               <span class="course-xp-chip">+${c.baseXp} XP · 🪙${c.baseCoins}C</span>
              </div>`
           : `<div class="lock-banner">🔒 ${getCourseUnlockReason(c)}</div>`;
 
@@ -2706,6 +3235,336 @@
       });
     }
 
+    // ---------------------------------------------------------
+    // 화면 1: 메인 홈 로비
+    // ---------------------------------------------------------
+    function showHomeModal() {
+      currentState = STATE.TITLE;
+      ui.overlay.classList.remove('hidden', 'shop-mode');
+      ui.screenHeader.style.display = 'none';
+      ui.modalBadge.style.display = 'inline-block';
+      ui.modalTitle.style.display = 'block';
+      ui.modalDesc.style.display = 'block';
+      ui.driverProfile.style.display = 'flex';
+      ui.homeSummary.style.display = 'grid';
+      ui.courseGrid.style.display = 'none';
+      ui.lockHintMsg.style.display = 'none';
+      ui.shopContainer.style.display = 'none';
+      ui.resultBox.style.display = 'none';
+
+      ui.modalBadge.textContent = 'POINT-TO-POINT CAREER DRIVING';
+      ui.modalTitle.textContent = 'DESTINATION DRIVE 3D';
+      ui.modalDesc.textContent = '스테이지를 완주해 경험치와 코인을 획득하고, 상점에서 차량 속도·내구성·외형을 업그레이드해 다음 코스에 도전하세요!';
+
+      if (!isCourseUnlocked(COURSES[activeCourseIndex])) activeCourseIndex = 0;
+      const curCourse = COURSES[activeCourseIndex];
+      const tuning = getDriverTuning();
+      const paint = getEquippedPaintObj();
+      const body = getEquippedBodyObj();
+
+      renderDriverProfile();
+      ui.homeSummary.innerHTML = `
+        <div class="summary-card">
+          <span class="summary-label">보유 코인</span>
+          <span class="summary-val" style="color:#fde047;">🪙 ${profile.coins.toLocaleString()} C</span>
+          <span class="summary-sub">상점에서 업그레이드 및 외형 구매</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">현재 차량 성능</span>
+          <span class="summary-val">${tuning.topSpeedKmh} km/h · ${tuning.maxHp} HP</span>
+          <span class="summary-sub">속도 Lv.${profile.upgrades.speed} · 내구성 Lv.${profile.upgrades.durability}</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">장착 외형</span>
+          <span class="summary-val" style="font-size:16px;">${body.name}</span>
+          <span class="summary-sub">도색: ${paint.name}</span>
+        </div>
+      `;
+
+      ui.modalButtons.innerHTML = `
+        <button class="btn" id="btn-open-courses">🗺️ 코스 선택</button>
+        <button class="btn btn-secondary" id="btn-open-shop" style="border-color:rgba(250,204,21,0.55);color:#fde047;">🏪 차량 상점</button>
+        <button class="btn btn-secondary" id="btn-quick-start">▶ 바로 주행 (STAGE ${curCourse.stage})</button>
+      `;
+      document.getElementById('btn-open-courses').onclick = () => { sound.init(); showCourseSelectModal(); };
+      document.getElementById('btn-open-shop').onclick = () => { sound.init(); showShopModal('upgrade'); };
+      document.getElementById('btn-quick-start').onclick = () => { sound.init(); startCourse(activeCourseIndex); };
+    }
+
+    // ---------------------------------------------------------
+    // 화면 2: 코스 선택 전용 창
+    // ---------------------------------------------------------
+    function showCourseSelectModal() {
+      currentState = STATE.COURSES;
+      ui.overlay.classList.remove('hidden', 'shop-mode');
+      ui.screenHeader.style.display = 'flex';
+      ui.modalBadge.style.display = 'none';
+      ui.modalTitle.style.display = 'block';
+      ui.modalDesc.style.display = 'block';
+      ui.driverProfile.style.display = 'flex';
+      ui.homeSummary.style.display = 'none';
+      ui.courseGrid.style.display = 'grid';
+      ui.lockHintMsg.style.display = 'block';
+      ui.shopContainer.style.display = 'none';
+      ui.resultBox.style.display = 'none';
+
+      ui.screenHeader.innerHTML = `
+        <div class="screen-nav-left">
+          <button class="nav-chip-btn" id="btn-back-home">← 홈으로</button>
+          <button class="nav-chip-btn" id="btn-goto-shop" style="border-color:rgba(250,204,21,0.5);color:#fde047;">🏪 차량 상점</button>
+        </div>
+        <div class="screen-nav-right">
+          <span class="coin-pill">🪙 ${profile.coins.toLocaleString()} C</span>
+        </div>
+      `;
+      document.getElementById('btn-back-home').onclick = () => showHomeModal();
+      document.getElementById('btn-goto-shop').onclick = () => showShopModal('upgrade');
+
+      ui.modalTitle.textContent = '🗺️ 코스 선택';
+      ui.modalDesc.textContent = '스테이지를 완주해 레벨업하면 다음 코스가 단계별로 잠금 해제됩니다. 코스를 선택하고 출발하세요!';
+
+      renderDriverProfile();
+      renderCourseCards();
+
+      ui.modalButtons.innerHTML = `<button class="btn" id="btn-start-drive"></button>`;
+      updateStartButtonLabel();
+      document.getElementById('btn-start-drive').onclick = () => {
+        sound.init();
+        startCourse(activeCourseIndex);
+      };
+    }
+
+    // ---------------------------------------------------------
+    // 화면 3: 차량 상점 & 커스터마이징 전용 창 (실시간 3D 프리뷰)
+    // ---------------------------------------------------------
+    function renderShopContent() {
+      const tuning = getDriverTuning();
+      const spdLv = profile.upgrades.speed;
+      const durLv = profile.upgrades.durability;
+      const spdMax = UPGRADE_SPECS.speed.maxLevel;
+      const durMax = UPGRADE_SPECS.durability.maxLevel;
+      const spdCost = spdLv < spdMax ? UPGRADE_SPECS.speed.costs[spdLv] : null;
+      const durCost = durLv < durMax ? UPGRADE_SPECS.durability.costs[durLv] : null;
+
+      // 상단 헤더 코인 갱신
+      ui.screenHeader.innerHTML = `
+        <div class="screen-nav-left">
+          <button class="nav-chip-btn" id="shop-back-home">← 홈으로</button>
+          <button class="nav-chip-btn" id="shop-goto-courses">🗺️ 코스 선택</button>
+        </div>
+        <div class="screen-nav-right">
+          <span class="coin-pill">🪙 ${profile.coins.toLocaleString()} C</span>
+        </div>
+      `;
+      document.getElementById('shop-back-home').onclick = () => showHomeModal();
+      document.getElementById('shop-goto-courses').onclick = () => showCourseSelectModal();
+
+      const nextTopKmh = spdLv < spdMax
+        ? Math.round(PHYSICS.maxSpeed * (tuning.speedMult + UPGRADE_SPECS.speed.speedBonusPerLv) * 3.6)
+        : tuning.topSpeedKmh;
+      const nextMaxHp = durLv < durMax
+        ? UPGRADE_SPECS.durability.maxHpByLv[durLv + 1]
+        : tuning.maxHp;
+
+      const makePips = (lv, max, cls = '') =>
+        Array.from({ length: max }, (_, i) => `<div class="pip ${i < lv ? 'filled ' + cls : ''}"></div>`).join('');
+
+      let bodyHtml = '';
+      if (activeShopTab === 'upgrade') {
+        bodyHtml = `
+          <div class="upgrade-grid">
+            <div class="upgrade-card">
+              <div class="upgrade-head">
+                <span class="upgrade-title">⚡ 엔진 & 속도 튜닝</span>
+                <span class="upgrade-lv">Lv.${spdLv} / ${spdMax}</span>
+              </div>
+              <div class="upgrade-desc">엔진 출력과 최고속도(+5%), 가속력(+6%)을 영구적으로 강화합니다.</div>
+              <div class="pip-row">${makePips(spdLv, spdMax)}</div>
+              <div class="upgrade-stat-preview">
+                최고속도: ${tuning.topSpeedKmh} km/h ${spdLv < spdMax ? '→ <strong style="color:#38bdf8;">' + nextTopKmh + ' km/h</strong>' : '(MAX)'}
+              </div>
+              <button class="shop-buy-btn" id="btn-buy-speed" ${spdCost === null || profile.coins < spdCost ? 'disabled' : ''}>
+                ${spdCost === null ? '✓ 최대 레벨 달성 (MAX)' : `🪙 ${spdCost} C 로 업그레이드`}
+              </button>
+            </div>
+
+            <div class="upgrade-card">
+              <div class="upgrade-head">
+                <span class="upgrade-title">🛡️ 차체 & 내구성 강화</span>
+                <span class="upgrade-lv" style="color:#4ade80;background:rgba(34,197,94,0.16);">Lv.${durLv} / ${durMax}</span>
+              </div>
+              <div class="upgrade-desc">최대 차량 내구도(HP)를 늘리고 충돌 시 받는 피해를 레벨당 6% 줄입니다.</div>
+              <div class="pip-row">${makePips(durLv, durMax, 'dur')}</div>
+              <div class="upgrade-stat-preview">
+                최대 내구도: ${tuning.maxHp} HP ${durLv < durMax ? '→ <strong style="color:#4ade80;">' + nextMaxHp + ' HP</strong>' : '(MAX)'}
+              </div>
+              <button class="shop-buy-btn" id="btn-buy-dur" ${durCost === null || profile.coins < durCost ? 'disabled' : ''}>
+                ${durCost === null ? '✓ 최대 레벨 달성 (MAX)' : `🪙 ${durCost} C 로 업그레이드`}
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        const paintCards = CAR_PAINTS.map(p => {
+          const owned = profile.ownedPaints.includes(p.id);
+          const active = profile.equippedPaint === p.id;
+          return `
+            <div class="paint-card ${active ? 'active' : ''}" data-paint="${p.id}">
+              <div class="paint-swatch" style="background:${p.css};"></div>
+              <div class="paint-name">${p.name}</div>
+              <div class="paint-price ${owned ? 'owned' : ''}">
+                ${active ? '✓ 장착중' : owned ? '보유 (적용)' : '🪙 ' + p.price + ' C'}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const bodyCards = CAR_BODIES.map(b => {
+          const owned = profile.ownedBodies.includes(b.id);
+          const active = profile.equippedBody === b.id;
+          let btnCls = 'shop-buy-btn';
+          let btnTxt = `🪙 ${b.price} C 구매`;
+          let disabled = !owned && profile.coins < b.price;
+          if (active) { btnCls += ' equipped'; btnTxt = '✓ 현재 장착중'; disabled = true; }
+          else if (owned) { btnCls += ' equip-ready'; btnTxt = '외형 장착하기'; disabled = false; }
+
+          return `
+            <div class="body-card ${active ? 'active' : ''}">
+              <div class="body-top">
+                <span class="body-name">${b.name}</span>
+              </div>
+              <div class="body-desc">${b.desc}</div>
+              <button class="${btnCls}" data-body="${b.id}" ${disabled ? 'disabled' : ''}>${btnTxt}</button>
+            </div>
+          `;
+        }).join('');
+
+        bodyHtml = `
+          <div class="shop-section-title">차체 도색 컬러 (클릭 시 3D 차량에 즉시 반영)</div>
+          <div class="paint-grid">${paintCards}</div>
+          <div class="shop-section-title">외형 바디 킷 & 에어로 스타일</div>
+          <div class="body-grid">${bodyCards}</div>
+        `;
+      }
+
+      ui.shopContainer.innerHTML = `
+        <div class="shop-tabs">
+          <button class="shop-tab ${activeShopTab === 'upgrade' ? 'active' : ''}" id="tab-upgrade">⚡ 속도 · 내구성 업그레이드</button>
+          <button class="shop-tab ${activeShopTab === 'exterior' ? 'active' : ''}" id="tab-exterior">🎨 외형 · 도색 커스터마이징</button>
+        </div>
+        ${bodyHtml}
+        <div class="shop-msg" id="shop-msg">${shopNoticeText}</div>
+      `;
+
+      document.getElementById('tab-upgrade').onclick = () => { activeShopTab = 'upgrade'; shopNoticeText = ''; renderShopContent(); };
+      document.getElementById('tab-exterior').onclick = () => { activeShopTab = 'exterior'; shopNoticeText = ''; renderShopContent(); };
+
+      if (activeShopTab === 'upgrade') {
+        const btnSpd = document.getElementById('btn-buy-speed');
+        if (btnSpd) {
+          btnSpd.onclick = () => {
+            if (spdCost !== null && profile.coins >= spdCost) {
+              profile.coins -= spdCost;
+              profile.upgrades.speed++;
+              saveProfile();
+              sound.playBuy();
+              shopNoticeText = `⚡ 엔진 & 속도 Lv.${profile.upgrades.speed} 업그레이드 완료!`;
+              renderShopContent();
+            }
+          };
+        }
+        const btnDur = document.getElementById('btn-buy-dur');
+        if (btnDur) {
+          btnDur.onclick = () => {
+            if (durCost !== null && profile.coins >= durCost) {
+              profile.coins -= durCost;
+              profile.upgrades.durability++;
+              saveProfile();
+              sound.playBuy();
+              shopNoticeText = `🛡️ 차체 내구성 Lv.${profile.upgrades.durability} 강화 완료!`;
+              renderShopContent();
+            }
+          };
+        }
+      } else {
+        ui.shopContainer.querySelectorAll('[data-paint]').forEach(el => {
+          el.onclick = () => {
+            const paint = CAR_PAINTS.find(p => p.id === el.dataset.paint);
+            if (!paint) return;
+            const owned = profile.ownedPaints.includes(paint.id);
+            if (!owned) {
+              if (profile.coins < paint.price) {
+                shopNoticeText = `🪙 코인이 부족합니다! (필요: ${paint.price} C / 보유: ${profile.coins} C)`;
+                sound.playScrape();
+                renderShopContent();
+                return;
+              }
+              profile.coins -= paint.price;
+              profile.ownedPaints.push(paint.id);
+              sound.playBuy();
+              shopNoticeText = `🎨 '${paint.name}' 도색을 구매하고 적용했습니다!`;
+            } else {
+              shopNoticeText = `🎨 '${paint.name}' 도색으로 변경했습니다.`;
+            }
+            profile.equippedPaint = paint.id;
+            saveProfile();
+            rebuildPlayerCarMesh();
+            renderShopContent();
+          };
+        });
+
+        ui.shopContainer.querySelectorAll('[data-body]').forEach(el => {
+          el.onclick = () => {
+            const body = CAR_BODIES.find(b => b.id === el.dataset.body);
+            if (!body) return;
+            const owned = profile.ownedBodies.includes(body.id);
+            if (!owned) {
+              if (profile.coins < body.price) {
+                shopNoticeText = `🪙 코인이 부족합니다! (필요: ${body.price} C)`;
+                sound.playScrape();
+                renderShopContent();
+                return;
+              }
+              profile.coins -= body.price;
+              profile.ownedBodies.push(body.id);
+              sound.playBuy();
+              shopNoticeText = `🚗 '${body.name}' 외형을 구매하고 장착했습니다!`;
+            } else {
+              shopNoticeText = `🚗 '${body.name}' 외형으로 변경했습니다.`;
+            }
+            profile.equippedBody = body.id;
+            saveProfile();
+            rebuildPlayerCarMesh();
+            renderShopContent();
+          };
+        });
+      }
+    }
+
+    function showShopModal(tab = 'upgrade') {
+      currentState = STATE.SHOP;
+      activeShopTab = tab;
+      shopNoticeText = '';
+      player.shopOrbit = 0.55;
+      resetPlayerToStart();
+
+      ui.overlay.classList.remove('hidden');
+      ui.overlay.classList.add('shop-mode');
+      ui.screenHeader.style.display = 'flex';
+      ui.modalBadge.style.display = 'none';
+      ui.modalTitle.style.display = 'none';
+      ui.modalDesc.style.display = 'none';
+      ui.driverProfile.style.display = 'none';
+      ui.homeSummary.style.display = 'none';
+      ui.courseGrid.style.display = 'none';
+      ui.lockHintMsg.style.display = 'none';
+      ui.shopContainer.style.display = 'flex';
+      ui.resultBox.style.display = 'none';
+      ui.modalButtons.innerHTML = '';
+
+      renderShopContent();
+    }
+
     function rebuildProgressPins() {
       ui.progressPins.innerHTML = '';
       route.checkpoints.forEach(cp => {
@@ -2717,39 +3576,21 @@
       });
     }
 
-    function showTitleModal() {
-      currentState = STATE.TITLE;
-      ui.overlay.classList.remove('hidden');
-      ui.modalBadge.textContent = 'CAREER STAGE PROGRESSION';
-      ui.modalTitle.textContent = 'DESTINATION DRIVE 3D';
-      ui.modalDesc.textContent = '각 스테이지의 목적지까지 완주해 경험치를 얻고 레벨업하며 다음 코스를 단계별로 잠금 해제하세요!';
-      ui.driverProfile.style.display = 'flex';
-      ui.courseGrid.style.display = 'grid';
-      ui.lockHintMsg.style.display = 'block';
-      ui.resultBox.style.display = 'none';
-
-      renderDriverProfile();
-      renderCourseCards();
-
-      ui.modalButtons.innerHTML = `<button class="btn" id="btn-start-drive"></button>`;
-      updateStartButtonLabel();
-      document.getElementById('btn-start-drive').addEventListener('click', () => {
-        sound.init();
-        startCourse(activeCourseIndex);
-      });
-    }
-
     function buildXpRewardHtml(xpRes) {
       const unlockHtml = xpRes.newlyUnlocked.map(c =>
         `<div class="unlock-banner">🔓 NEW COURSE UNLOCKED! STAGE ${c.stage} · ${c.name} 해금!</div>`
       ).join('');
       const lvUpHtml = xpRes.leveledUp
-        ? `<div class="levelup-banner">⭐ LEVEL UP! Lv.${xpRes.prevLevel} → Lv.${xpRes.newInfo.level} (${xpRes.newInfo.title}) · 차량 튜닝 +${getDriverTuning().bonusPct}%</div>`
+        ? `<div class="levelup-banner">⭐ LEVEL UP! Lv.${xpRes.prevLevel} → Lv.${xpRes.newInfo.level} (${xpRes.newInfo.title}) · 최고속도 ${getDriverTuning().topSpeedKmh} km/h</div>`
         : '';
       return `
         ${lvUpHtml}
         ${unlockHtml}
         <div class="xp-reward-panel">
+          <div class="xp-reward-top">
+            <span class="coin-reward-pill">🪙 +${xpRes.gainedCoins} C 획득 (보유 ${profile.coins.toLocaleString()} C)</span>
+            <span class="xp-breakdown">${xpRes.coinBreakdown}</span>
+          </div>
           <div class="xp-reward-top">
             <span class="xp-gain-total">+${xpRes.gainedXp} XP 획득!</span>
             <span class="xp-breakdown">${xpRes.breakdown}</span>
@@ -2774,15 +3615,22 @@
 
     function setState(next, reason = '') {
       currentState = next;
+      ui.overlay.classList.remove('shop-mode');
       if (next === STATE.PLAYING) {
         ui.overlay.classList.add('hidden');
         return;
       }
 
       ui.overlay.classList.remove('hidden');
+      ui.screenHeader.style.display = 'none';
+      ui.modalBadge.style.display = 'inline-block';
+      ui.modalTitle.style.display = 'block';
+      ui.modalDesc.style.display = 'block';
       ui.driverProfile.style.display = 'none';
+      ui.homeSummary.style.display = 'none';
       ui.courseGrid.style.display = 'none';
       ui.lockHintMsg.style.display = 'none';
+      ui.shopContainer.style.display = 'none';
 
       if (next === STATE.PAUSED) {
         ui.modalBadge.textContent = 'PAUSED';
@@ -2792,11 +3640,13 @@
         ui.modalButtons.innerHTML = `
           <button class="btn" id="btn-resume">계속 주행</button>
           <button class="btn btn-secondary" id="btn-restart">처음부터 다시</button>
-          <button class="btn btn-secondary" id="btn-menu">코스 선택</button>
+          <button class="btn btn-secondary" id="btn-courses">🗺️ 코스 선택</button>
+          <button class="btn btn-secondary" id="btn-shop">🏪 상점</button>
         `;
         document.getElementById('btn-resume').onclick = () => setState(STATE.PLAYING);
         document.getElementById('btn-restart').onclick = () => startCourse(activeCourseIndex);
-        document.getElementById('btn-menu').onclick = () => showTitleModal();
+        document.getElementById('btn-courses').onclick = () => showCourseSelectModal();
+        document.getElementById('btn-shop').onclick = () => showShopModal('upgrade');
       } else if (next === STATE.GAME_OVER) {
         const progress = Math.max(0, Math.min(0.99, player.s / route.totalLength));
         const pct = Math.min(99, Math.floor(progress * 100));
@@ -2807,8 +3657,8 @@
         ui.modalBadge.textContent = 'DRIVE FAILED';
         ui.modalTitle.textContent = reason === 'time' ? '제한 시간 초과!' : '차량 파손!';
         ui.modalDesc.textContent = reason === 'time'
-          ? '목적지에 도착하기 전에 시간이 모두 소진되었습니다. 주행 경험치는 누적됩니다!'
-          : '연속 충돌로 차량 내구도가 바닥나 더 이상 주행할 수 없습니다. 주행 경험치는 누적됩니다!';
+          ? '목적지에 도착하기 전에 시간이 모두 소진되었습니다. 상점에서 속도를 업그레이드해 보세요!'
+          : '연속 충돌로 차량 내구도가 바닥났습니다. 상점에서 내구성을 강화해 보세요!';
 
         ui.resultBox.style.display = 'flex';
         ui.resultBox.innerHTML = `
@@ -2824,14 +3674,17 @@
 
         ui.modalButtons.innerHTML = `
           <button class="btn" id="btn-retry">다시 도전 (R)</button>
-          <button class="btn btn-secondary" id="btn-menu">코스 선택</button>
+          <button class="btn btn-secondary" id="btn-shop" style="border-color:rgba(250,204,21,0.55);color:#fde047;">🏪 상점 가기</button>
+          <button class="btn btn-secondary" id="btn-courses">🗺️ 코스 선택</button>
         `;
         document.getElementById('btn-retry').onclick = () => startCourse(activeCourseIndex);
-        document.getElementById('btn-menu').onclick = () => showTitleModal();
+        document.getElementById('btn-shop').onclick = () => showShopModal('upgrade');
+        document.getElementById('btn-courses').onclick = () => showCourseSelectModal();
       } else if (next === STATE.FINISHED) {
         const avgKmh = player.speedTicks > 0 ? Math.round(player.speedSum / player.speedTicks) : 0;
-        // 등급 산정: 남은 시간 + 내구도 + 무충돌 보너스
-        const scoreVal = player.hp * 0.6 + player.timeLeft * 1.4 - player.crashes * 8;
+        const hpRatioPct = (player.hp / player.maxHp) * 100;
+        // 등급 산정: 남은 시간 + 내구도 비율 + 무충돌 보너스
+        const scoreVal = hpRatioPct * 0.6 + player.timeLeft * 1.4 - player.crashes * 8;
         let grade = 'C', gradeBg = 'linear-gradient(135deg, #64748b, #94a3b8)';
         if (scoreVal >= 86) { grade = 'S'; gradeBg = 'linear-gradient(135deg, #f59e0b, #fde047)'; }
         else if (scoreVal >= 66) { grade = 'A'; gradeBg = 'linear-gradient(135deg, #0ea5e9, #38bdf8)'; }
@@ -2844,7 +3697,7 @@
 
         ui.modalBadge.textContent = `STAGE ${route.course.stage} COMPLETE!`;
         ui.modalTitle.textContent = `🏁 ${route.course.name} 완주!`;
-        ui.modalDesc.textContent = `목적지에 성공적으로 도착했습니다! 훌륭한 운전 실력이네요.`;
+        ui.modalDesc.textContent = `목적지에 성공적으로 도착해 🪙 ${xpRes.gainedCoins} 코인을 획득했습니다!`;
 
         ui.resultBox.style.display = 'flex';
         ui.resultBox.innerHTML = `
@@ -2854,7 +3707,7 @@
             <div class="result-stat"><div class="result-stat-label">완주 시간</div><div class="result-stat-val">${formatTime(player.elapsed)}</div></div>
             <div class="result-stat"><div class="result-stat-label">평균 속도</div><div class="result-stat-val">${avgKmh} km/h</div></div>
             <div class="result-stat"><div class="result-stat-label">최고 속도</div><div class="result-stat-val">${Math.round(player.maxSpeedKmh)} km/h</div></div>
-            <div class="result-stat"><div class="result-stat-label">남은 내구도</div><div class="result-stat-val">${Math.round(player.hp)}% (${player.crashes}충돌)</div></div>
+            <div class="result-stat"><div class="result-stat-label">남은 내구도</div><div class="result-stat-val">${Math.round(player.hp)}/${player.maxHp} (${player.crashes}충돌)</div></div>
           </div>
           ${buildXpRewardHtml(xpRes)}
         `;
@@ -2863,12 +3716,13 @@
         const nextIdx = activeCourseIndex + 1;
         const canPlayNext = nextIdx < COURSES.length && isCourseUnlocked(COURSES[nextIdx]);
         const nextLabel = canPlayNext
-          ? `🔓 다음 스테이지 도전 (STAGE ${COURSES[nextIdx].stage}) →`
+          ? `🔓 다음 스테이지 (STAGE ${COURSES[nextIdx].stage}) →`
           : '';
         ui.modalButtons.innerHTML = `
           ${canPlayNext ? `<button class="btn" id="btn-next-course">${nextLabel}</button>` : ''}
-          <button class="btn ${canPlayNext ? 'btn-secondary' : ''}" id="btn-replay">다시 주행 (R)</button>
-          <button class="btn btn-secondary" id="btn-menu">코스 선택</button>
+          <button class="btn btn-secondary" id="btn-shop" style="border-color:rgba(250,204,21,0.55);color:#fde047;">🏪 상점 이용하기</button>
+          <button class="btn btn-secondary" id="btn-courses">🗺️ 코스 선택</button>
+          <button class="btn btn-secondary" id="btn-replay">다시 주행 (R)</button>
         `;
         if (canPlayNext) {
           document.getElementById('btn-next-course').onclick = () => {
@@ -2880,8 +3734,9 @@
             startCourse(activeCourseIndex);
           };
         }
+        document.getElementById('btn-shop').onclick = () => showShopModal('upgrade');
+        document.getElementById('btn-courses').onclick = () => showCourseSelectModal();
         document.getElementById('btn-replay').onclick = () => startCourse(activeCourseIndex);
-        document.getElementById('btn-menu').onclick = () => showTitleModal();
       }
     }
 
@@ -2899,7 +3754,9 @@
       player.s = 22;
       player.sampleIdx = Math.floor(22 / route.ds);
       player.lateralOffset = startLaneOffset;
-      player.hp = 100;
+      const tuning = getDriverTuning();
+      player.maxHp = tuning.maxHp;
+      player.hp = tuning.maxHp;
       player.damageCooldown = 0;
       player.scrapeCooldown = 0;
       player.shakeTimer = 0;
@@ -2933,7 +3790,7 @@
 
     function startCourse(index) {
       if (!isCourseUnlocked(COURSES[index])) {
-        showTitleModal();
+        showCourseSelectModal();
         return;
       }
       activeCourseIndex = index;
@@ -2941,6 +3798,7 @@
         profile.seenUnlocked.push(COURSES[index].id);
         saveProfile();
       }
+      rebuildPlayerCarMesh();
       buildWorld(COURSES[activeCourseIndex]);
       resetPlayerToStart();
       setState(STATE.PLAYING);
@@ -3052,6 +3910,22 @@
           }
           posAttr.needsUpdate = true;
         }
+        return;
+      }
+
+      // 상점 쇼케이스 모드: 플레이어 차량을 중심으로 카메라 천천히 공전
+      if (currentState === STATE.SHOP) {
+        sound.updateEngine(0, false);
+        player.shopOrbit += dt * 0.42;
+        const r = 7.4;
+        camera.position.set(
+          player.x + Math.sin(player.shopOrbit) * r,
+          player.y + 2.35,
+          player.z + Math.cos(player.shopOrbit) * r
+        );
+        camera.lookAt(player.x, player.y + 0.6, player.z);
+        camera.fov += (52 - camera.fov) * Math.min(1, 5 * dt);
+        camera.updateProjectionMatrix();
         return;
       }
 
@@ -3259,7 +4133,8 @@
             player.shakeTimer = 0.32;
 
             if (player.damageCooldown <= 0) {
-              const dmg = Math.max(10, Math.min(28, relSpeed * 0.45));
+              const rawDmg = Math.max(10, Math.min(28, relSpeed * 0.45));
+              const dmg = rawDmg * getDriverTuning().damageMult;
               player.hp = Math.max(0, player.hp - dmg);
               player.crashes++;
               player.damageCooldown = 0.9;
@@ -3400,9 +4275,10 @@
       ui.timeLeft.className = 'stat-value' + (player.timeLeft < 8 ? ' time-danger' : player.timeLeft < 15 ? ' time-warn' : '');
       ui.elapsed.textContent = formatTime(player.elapsed);
 
-      // 내구도
-      const hpPct = Math.max(0, Math.round(player.hp));
-      ui.hpText.textContent = `${hpPct}%`;
+      // 내구도 (상점 강화 최대 HP 반영)
+      const curHp = Math.max(0, Math.round(player.hp));
+      const hpPct = Math.max(0, Math.min(100, Math.round((player.hp / (player.maxHp || 100)) * 100)));
+      ui.hpText.textContent = `${curHp} / ${player.maxHp} HP`;
       ui.hpFill.style.width = `${hpPct}%`;
       ui.hpFill.style.background = hpPct > 55
         ? 'linear-gradient(90deg, #22c55e, #4ade80)'
@@ -3535,7 +4411,7 @@
     // =========================================================
     buildWorld(COURSES[activeCourseIndex]);
     resetPlayerToStart();
-    showTitleModal();
+    showHomeModal();
 
     let lastTime = performance.now();
     function animate(now) {
