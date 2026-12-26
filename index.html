@@ -1131,15 +1131,59 @@
     ];
 
     // =========================================================
-    // 2. Web Audio API 프로시저럴 사운드 매니저
+    // 2. Web Audio API 리얼 자동차 모터·엔진 사운드 엔진
     // =========================================================
+    function computeGearAndRpm(speedMps) {
+      const kmh = Math.abs(speedMps) * 3.6;
+      if (speedMps < -0.5) {
+        return { gear: 'R', gearNum: -1, rpmNorm: Math.min(0.95, 0.16 + (kmh / 58) * 0.78) };
+      }
+      if (kmh < 2) {
+        return { gear: 'N', gearNum: 0, rpmNorm: 0.08 };
+      }
+      const thresholds = [0, 38, 76, 116, 158, 198, 265];
+      let g = 1;
+      for (let i = 1; i < thresholds.length; i++) {
+        if (kmh >= thresholds[i - 1]) g = i;
+      }
+      const low = thresholds[g - 1];
+      const high = thresholds[g];
+      const rpmNorm = Math.min(1, 0.26 + ((kmh - low) / (high - low)) * 0.74);
+      return { gear: String(g), gearNum: g, rpmNorm };
+    }
+
     class SoundEngine {
       constructor() {
         this.ctx = null;
         this.muted = false;
-        this.engineOsc = null;
-        this.engineGain = null;
         this.initialized = false;
+        this.noiseBuffer = null;
+        this.lastGearNum = 0;
+        this.shiftDipUntil = 0;
+      }
+
+      createNoiseBuffer(ctx) {
+        const len = ctx.sampleRate * 2;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const data = buf.getChannelData(0);
+        // 부드러운 브라운/핑크 노이즈 근사 (고주파 치찰음 완화)
+        let lastOut = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          lastOut = (lastOut + 0.06 * white) / 1.06;
+          data[i] = lastOut * 2.6;
+        }
+        return buf;
+      }
+
+      createWarmCurve() {
+        const samples = 256;
+        const curve = new Float32Array(samples);
+        for (let i = 0; i < samples; i++) {
+          const x = (i * 2) / samples - 1;
+          curve[i] = Math.tanh(x * 1.85);
+        }
+        return curve;
       }
 
       init() {
@@ -1149,46 +1193,191 @@
         }
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
         if (!AudioCtx) return;
-        this.ctx = new AudioCtx();
+        const ctx = new AudioCtx();
+        this.ctx = ctx;
+        this.noiseBuffer = this.createNoiseBuffer(ctx);
 
-        // 부드러운 엔진 사운드 (저역 톱니파 + 로우패스 필터)
-        const osc = this.ctx.createOscillator();
-        const filter = this.ctx.createBiquadFilter();
-        const gain = this.ctx.createGain();
+        // 전체 주행 사운드 마스터 게인 (부담스럽지 않게 볼륨 하향 조정)
+        const master = ctx.createGain();
+        master.gain.value = 0.0;
+        master.connect(ctx.destination);
+        this.engineMaster = master;
 
-        osc.type = 'sawtooth';
-        osc.frequency.value = 55;
-        filter.type = 'lowpass';
-        filter.frequency.value = 240;
-        gain.gain.value = 0.0;
+        // 엔진/모터 믹스 버스 (소프트 새추레이션 + 캐빈 로우패스 필터)
+        const engineBus = ctx.createGain();
+        engineBus.gain.value = 1.0;
 
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start();
+        const shaper = ctx.createWaveShaper();
+        shaper.curve = this.createWarmCurve();
+        shaper.oversample = '2x';
 
-        this.engineOsc = osc;
-        this.engineFilter = filter;
-        this.engineGain = gain;
+        const lowpass = ctx.createBiquadFilter();
+        lowpass.type = 'lowpass';
+        lowpass.frequency.value = 180;
+        lowpass.Q.value = 1.6;
+
+        // 실제 엔진 배기/실내 공명 느낌의 미드 바디 필터
+        const bodyPeak = ctx.createBiquadFilter();
+        bodyPeak.type = 'peaking';
+        bodyPeak.frequency.value = 135;
+        bodyPeak.Q.value = 1.4;
+        bodyPeak.gain.value = 4.5;
+
+        engineBus.connect(shaper);
+        shaper.connect(lowpass);
+        lowpass.connect(bodyPeak);
+        bodyPeak.connect(master);
+
+        // 레이어 1: 서브 저역 실린더/모터 기본음 (부드러운 삼각파)
+        const subOsc = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        subOsc.type = 'triangle';
+        subOsc.frequency.value = 34;
+        subGain.gain.value = 0.55;
+        subOsc.connect(subGain);
+        subGain.connect(engineBus);
+        subOsc.start();
+
+        // 레이어 2: 주 모터/실린더 점화 배음 (낮은 볼륨 톱니파)
+        const mainOsc = ctx.createOscillator();
+        const mainGain = ctx.createGain();
+        mainOsc.type = 'sawtooth';
+        mainOsc.frequency.value = 34;
+        mainGain.gain.value = 0.24;
+        mainOsc.connect(mainGain);
+        mainGain.connect(engineBus);
+        mainOsc.start();
+
+        // 레이어 3: 2차 배음 (부드러운 삼각파, 약간의 디튠으로 입체감)
+        const harmOsc = ctx.createOscillator();
+        const harmGain = ctx.createGain();
+        harmOsc.type = 'triangle';
+        harmOsc.frequency.value = 68;
+        harmGain.gain.value = 0.22;
+        harmOsc.connect(harmGain);
+        harmGain.connect(engineBus);
+        harmOsc.start();
+
+        // 레이어 4: 고속 모터/터보 흡기 하모닉 (매우 은은한 사인파)
+        const motorOsc = ctx.createOscillator();
+        const motorGain = ctx.createGain();
+        motorOsc.type = 'sine';
+        motorOsc.frequency.value = 160;
+        motorGain.gain.value = 0.0;
+        motorOsc.connect(motorGain);
+        motorGain.connect(master);
+        motorOsc.start();
+
+        // 아이들링 미세 진동 LFO (정차 중 실제 엔진 떨림 재현)
+        const idleLfo = ctx.createOscillator();
+        const idleLfoGain = ctx.createGain();
+        idleLfo.type = 'sine';
+        idleLfo.frequency.value = 8.5;
+        idleLfoGain.gain.value = 1.6;
+        idleLfo.connect(idleLfoGain);
+        idleLfoGain.connect(subOsc.frequency);
+        idleLfoGain.connect(mainOsc.frequency);
+        idleLfo.start();
+
+        // 레이어 5: 노면 타이어·풍절음 (저역 필터링된 부드러운 노이즈)
+        const roadNoise = ctx.createBufferSource();
+        roadNoise.buffer = this.noiseBuffer;
+        roadNoise.loop = true;
+        const roadFilter = ctx.createBiquadFilter();
+        roadFilter.type = 'bandpass';
+        roadFilter.frequency.value = 260;
+        roadFilter.Q.value = 0.65;
+        const roadGain = ctx.createGain();
+        roadGain.gain.value = 0.0;
+        roadNoise.connect(roadFilter);
+        roadFilter.connect(roadGain);
+        roadGain.connect(master);
+        roadNoise.start();
+
+        // 레이어 6: 핸드브레이크/드리프트 시 은은한 타이어 슬립음
+        const skidNoise = ctx.createBufferSource();
+        skidNoise.buffer = this.noiseBuffer;
+        skidNoise.loop = true;
+        const skidFilter = ctx.createBiquadFilter();
+        skidFilter.type = 'bandpass';
+        skidFilter.frequency.value = 1280;
+        skidFilter.Q.value = 5.5;
+        const skidGain = ctx.createGain();
+        skidGain.gain.value = 0.0;
+        skidNoise.connect(skidFilter);
+        skidFilter.connect(skidGain);
+        skidGain.connect(master);
+        skidNoise.start();
+
+        this.subOsc = subOsc;
+        this.mainOsc = mainOsc;
+        this.harmOsc = harmOsc;
+        this.motorOsc = motorOsc;
+        this.motorGain = motorGain;
+        this.idleLfoGain = idleLfoGain;
+        this.engineFilter = lowpass;
+        this.bodyPeak = bodyPeak;
+        this.roadFilter = roadFilter;
+        this.roadGain = roadGain;
+        this.skidGain = skidGain;
         this.initialized = true;
       }
 
-      updateEngine(speedRatio, active) {
+      updateEngine(telemetry, active) {
         if (!this.initialized || !this.ctx) return;
         const now = this.ctx.currentTime;
-        if (this.muted || !active) {
-          this.engineGain.gain.setTargetAtTime(0, now, 0.08);
+        if (this.muted || !active || !telemetry) {
+          this.engineMaster.gain.setTargetAtTime(0, now, 0.09);
           return;
         }
-        const freq = 52 + speedRatio * 145;
-        const cutoff = 180 + speedRatio * 680;
-        const vol = 0.032 + speedRatio * 0.04;
-        this.engineOsc.frequency.setTargetAtTime(freq, now, 0.05);
-        this.engineFilter.frequency.setTargetAtTime(cutoff, now, 0.05);
-        this.engineGain.gain.setTargetAtTime(vol, now, 0.06);
+
+        const { speedRatio, rpmNorm, gearNum, throttle, handbrake, offroad } = telemetry;
+
+        // 기어 업시프트 시 짧은 변속 숨고르기 효과
+        if (gearNum > this.lastGearNum && this.lastGearNum > 0) {
+          this.shiftDipUntil = now + 0.11;
+        }
+        this.lastGearNum = gearNum;
+        const isShifting = now < this.shiftDipUntil;
+
+        // 실제 4기통/전동하이브리드 스포츠 모터 주파수 매핑 (기어 RPM 연동)
+        const baseFreq = 29 + rpmNorm * 62 + speedRatio * 14;
+        const load = throttle && !isShifting ? 1.0 : 0.0;
+
+        this.subOsc.frequency.setTargetAtTime(baseFreq, now, 0.045);
+        this.mainOsc.frequency.setTargetAtTime(baseFreq * 1.004, now, 0.045);
+        this.harmOsc.frequency.setTargetAtTime(baseFreq * 2.01, now, 0.045);
+
+        // 모터/흡기 고조파: 가속 페달을 밟을 때 은은하게 살아남
+        const motorFreq = 130 + speedRatio * 340 + rpmNorm * 140;
+        const motorVol = (0.012 + speedRatio * 0.032) * (0.45 + load * 0.55);
+        this.motorOsc.frequency.setTargetAtTime(motorFreq, now, 0.05);
+        this.motorGain.gain.setTargetAtTime(motorVol, now, 0.06);
+
+        // 정차 아이들링 시에만 미세 진동 활성화
+        this.idleLfoGain.gain.setTargetAtTime(speedRatio < 0.05 ? 1.5 : 0.25, now, 0.1);
+
+        // 가속 시 필터가 부드럽게 열리고, 페달을 떼면 차분하게 닫힘
+        const cutoff = 135 + rpmNorm * 260 + load * 155 + speedRatio * 95;
+        this.engineFilter.frequency.setTargetAtTime(cutoff, now, 0.055);
+        this.bodyPeak.frequency.setTargetAtTime(110 + rpmNorm * 90, now, 0.06);
+
+        // 노면·풍절음 (속도에 비례, 갓길 주행 시 약간 더 거친 저역)
+        const roadVol = Math.min(0.24, speedRatio * 0.16 + (offroad && speedRatio > 0.06 ? 0.08 : 0));
+        this.roadFilter.frequency.setTargetAtTime(offroad ? 190 : (220 + speedRatio * 280), now, 0.08);
+        this.roadGain.gain.setTargetAtTime(roadVol, now, 0.08);
+
+        // 핸드브레이크 슬립음
+        const skidVol = handbrake && speedRatio > 0.16 ? 0.09 * speedRatio : 0;
+        this.skidGain.gain.setTargetAtTime(skidVol, now, 0.05);
+
+        // 전체 주행 마스터 볼륨 (기존 대비 한결 차분하고 편안한 크기)
+        const shiftMult = isShifting ? 0.72 : 1.0;
+        const masterVol = (0.022 + rpmNorm * 0.02 + speedRatio * 0.012 + load * 0.008) * shiftMult;
+        this.engineMaster.gain.setTargetAtTime(masterVol, now, 0.06);
       }
 
-      playTone(freqs, duration = 0.16, type = 'triangle', volume = 0.14) {
+      playTone(freqs, duration = 0.16, type = 'triangle', volume = 0.1) {
         if (!this.initialized || this.muted || !this.ctx) return;
         const now = this.ctx.currentTime;
         freqs.forEach((f, idx) => {
@@ -1205,11 +1394,62 @@
         });
       }
 
-      playCheckpoint() { this.playTone([587.3, 880, 1174.6], 0.22, 'triangle', 0.12); }
-      playFinish() { this.playTone([523.25, 659.25, 783.99, 1046.5], 0.35, 'triangle', 0.16); }
-      playLevelUp() { this.playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.32, 'sine', 0.17); }
-      playCrash() { this.playTone([115, 68], 0.24, 'sawtooth', 0.18); }
-      playScrape() { this.playTone([160], 0.09, 'square', 0.05); }
+      playCheckpoint() { this.playTone([587.3, 880, 1174.6], 0.2, 'triangle', 0.085); }
+      playFinish() { this.playTone([523.25, 659.25, 783.99, 1046.5], 0.34, 'triangle', 0.11); }
+      playLevelUp() { this.playTone([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.3, 'sine', 0.11); }
+
+      // 실제 차량 충돌 느낌의 저역 충격음 + 필터 노이즈
+      playCrash() {
+        if (!this.initialized || this.muted || !this.ctx) return;
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const oGain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(95, now);
+        osc.frequency.exponentialRampToValueAtTime(30, now + 0.24);
+        oGain.gain.setValueAtTime(0.16, now);
+        oGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.connect(oGain);
+        oGain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.28);
+
+        if (this.noiseBuffer) {
+          const nSrc = this.ctx.createBufferSource();
+          nSrc.buffer = this.noiseBuffer;
+          const flt = this.ctx.createBiquadFilter();
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(420, now);
+          const nGain = this.ctx.createGain();
+          nGain.gain.setValueAtTime(0.14, now);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          nSrc.connect(flt);
+          flt.connect(nGain);
+          nGain.connect(this.ctx.destination);
+          nSrc.start(now);
+          nSrc.stop(now + 0.24);
+        }
+      }
+
+      // 가드레일 마찰음 (부드러운 금속성 브러시 노이즈)
+      playScrape() {
+        if (!this.initialized || this.muted || !this.ctx || !this.noiseBuffer) return;
+        const now = this.ctx.currentTime;
+        const nSrc = this.ctx.createBufferSource();
+        nSrc.buffer = this.noiseBuffer;
+        const flt = this.ctx.createBiquadFilter();
+        flt.type = 'bandpass';
+        flt.frequency.setValueAtTime(720, now);
+        flt.Q.setValueAtTime(2.2, now);
+        const nGain = this.ctx.createGain();
+        nGain.gain.setValueAtTime(0.055, now);
+        nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        nSrc.connect(flt);
+        flt.connect(nGain);
+        nGain.connect(this.ctx.destination);
+        nSrc.start(now);
+        nSrc.stop(now + 0.13);
+      }
     }
     const sound = new SoundEngine();
 
@@ -3059,7 +3299,15 @@
       player.speedSum += kmh;
       player.speedTicks++;
 
-      sound.updateEngine(speedRatio, true);
+      const gearInfo = computeGearAndRpm(player.speed);
+      sound.updateEngine({
+        speedRatio,
+        rpmNorm: gearInfo.rpmNorm,
+        gearNum: gearInfo.gearNum,
+        throttle: input.forward || (input.backward && player.speed <= 0),
+        handbrake: input.handbrake,
+        offroad: player.offroad
+      }, true);
       updateHUD();
     }
 
@@ -3172,24 +3420,9 @@
       // 속도, 기어, RPM
       const kmh = Math.round(Math.abs(player.speed) * 3.6);
       ui.speed.textContent = kmh;
-      let gear = 'N';
-      let rpmPct = 8;
-      if (player.speed < -0.5) {
-        gear = 'R';
-        rpmPct = Math.min(95, (kmh / 58) * 100);
-      } else if (kmh >= 2) {
-        const thresholds = [0, 38, 76, 116, 158, 198, 240];
-        let g = 1;
-        for (let i = 1; i < thresholds.length; i++) {
-          if (kmh >= thresholds[i - 1]) g = i;
-        }
-        gear = String(g);
-        const low = thresholds[g - 1];
-        const high = thresholds[g];
-        rpmPct = Math.min(100, 26 + ((kmh - low) / (high - low)) * 74);
-      }
+      const { gear, rpmNorm } = computeGearAndRpm(player.speed);
       ui.gear.textContent = gear;
-      ui.rpmFill.style.width = `${rpmPct.toFixed(0)}%`;
+      ui.rpmFill.style.width = `${(rpmNorm * 100).toFixed(0)}%`;
 
       // 경고 표시
       ui.wrongWayWarn.classList.toggle('visible', player.wrongWay);
